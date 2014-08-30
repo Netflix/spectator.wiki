@@ -59,9 +59,12 @@ On linux the jvm will trigger a GC if the kernel indicates there isn't much memo
 
 ### Permanent_Generation_Full
 
-Not present in java 8. 
+Triggered as a result of an allocation failure in [PermGen](https://blogs.oracle.com/poonam/entry/about_g1_garbage_collector_permanent). Pre java 8.
 
 ### Metadata_GC_Threshold
+
+Triggered as a result of an allocation failure in [Metaspace](https://blogs.oracle.com/poonam/entry/about_g1_garbage_collector_permanent). Metaspace replaced PermGen was added in java 8.
+
 ### CMS_Generation_Full
 ### CMS_Initial_Mark
 ### CMS_Final_Remark
