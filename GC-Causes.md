@@ -24,6 +24,9 @@ Prior to java 8 you would see this if running with the `-Xaprof` setting. It wou
 Something called the JVM tool interface function [ForceGarbageCollection](http://docs.oracle.com/javase/jp/8/platform/jvmti/jvmti.html#ForceGarbageCollection). Look at the `-agentlib` param to java to see what agents are configured.
 
 ### GCLocker_Initiated_GC
+
+The GC locker prevents GC from occurring when JNI code is in a [critical region](http://docs.oracle.com/javase/8/docs/technotes/guides/jni/spec/functions.html#GetPrimitiveArrayCritical_ReleasePrimitiveArrayCritical). If GC is needed while a thread is in a critical region, then it will allow them to complete, i.e. call the corresponding release function. Other threads will not be permitted to enter a critical region. Once all threads are out of critical regions a GC event will be triggered. 
+
 ### Heap_Inspection_Initiated_GC
 
 GC was initiated by an inspection operation on the heap. For example you can trigger this with [jmap](http://docs.oracle.com/javase/7/docs/technotes/tools/share/jmap.html):
