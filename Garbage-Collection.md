@@ -1,9 +1,10 @@
-
 ## Metrics
 
 ### jvm.gc.allocationRate
 
-The allocation rate measures how fast the application is allocating memory. It is a counter that is incremented after a GC event by `youngGen.sizeBeforeGC - youngGen.sizeAfterGC`. 
+The allocation rate measures how fast the application is allocating memory. It is a counter that is incremented after a GC event by the amount:
+
+`youngGen.sizeBeforeGC - youngGen.sizeAfterGC`. 
 
 ### jvm.gc.promotionRate
 
