@@ -14,6 +14,13 @@ Something called [System.gc()](http://docs.oracle.com/javase/7/docs/api/java/lan
 ### GCLocker_Initiated_GC
 ### Heap_Inspection_Initiated_GC
 ### Heap_Dump_Initiated_GC
+
+GC was initiated before dumping the heap. For example you can trigger this with [jmap](http://docs.oracle.com/javase/7/docs/technotes/tools/share/jmap.html):
+
+`$ jmap -dump:live,format=b,file=heap.out <pid>`
+
+Another common example would be clicking the Heap Dump button on the Monitor tab in [jvisualvm](http://docs.oracle.com/javase/7/docs/technotes/tools/share/jvisualvm.html).
+
 ### WhiteBox_Initiated_Young_GC
 ### No_GC
 ### Allocation_Failure
