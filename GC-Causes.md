@@ -20,6 +20,9 @@ Most likely you'll never see this value. In debug builds of the jdk there is an 
 Prior to java 8 you would see this if running with the `-Xaprof` setting. It would be triggered just before the jvm exits. The `-Xaprof` option was removed in java 8.
 
 ### JvmtiEnv_ForceGarbageCollection
+
+Something called the JVM tool interface function [ForceGarbageCollection](http://docs.oracle.com/javase/jp/8/platform/jvmti/jvmti.html#ForceGarbageCollection). 
+
 ### GCLocker_Initiated_GC
 ### Heap_Inspection_Initiated_GC
 
