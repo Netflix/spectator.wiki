@@ -64,6 +64,9 @@ On linux the jvm will trigger a GC if the kernel indicates there isn't much memo
 ### Old_Generation_Expanded_On_Last_Scavenge
 ### Old_Generation_Too_Full_To_Scavenge
 ### Ergonomics
+
+This indicates you are using the adaptive size policy, `-XX:+UseAdaptiveSizePolicy`, with the parallel collector (`-XX:+UseParallelGC`). For more details see [The Unspoken - The Why of GC Ergonomics](https://blogs.oracle.com/jonthecollector/entry/the_unspoken_the_why_of).
+
 ### G1_Evacuation_Pause
 
 An evacuation pause is the most common young gen cause for G1 and indicates that it is copying live objects from one set of regions, young and sometimes young + old, to another set of regions. For more details see [Understanding G1 GC Logs](https://blogs.oracle.com/poonam/entry/understanding_g1_gc_logs).
