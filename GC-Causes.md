@@ -51,7 +51,7 @@ Included for completeness, but you should never see this value. Looks like it is
 
 ### Allocation_Failure
 
-Usually this means that there is an allocation request that is bigger than the available space in young generation.
+Usually this means that there is an allocation request that is bigger than the available space in young generation and will typically be associated with a minor GC. For G1 this will likely be a major GC and it is more common to see [#G1_Evacuation_Pause] for routine minor collections.
 
 On linux the jvm will trigger a GC if the kernel indicates there isn't much memory left via [mem_notify](http://lwn.net/Articles/267013/).
 
@@ -65,6 +65,9 @@ On linux the jvm will trigger a GC if the kernel indicates there isn't much memo
 ### Old_Generation_Too_Full_To_Scavenge
 ### Ergonomics
 ### G1_Evacuation_Pause
+
+An evacuation pause is the most common young gen cause for G1 and indicates that it is copying live objects from one set of regions, young and sometimes young + old, to another set of regions. For more details see [Understanding G1 GC Logs](https://blogs.oracle.com/poonam/entry/understanding_g1_gc_logs).
+
 ### G1_Humongous_Allocation
 ### Last_ditch_collection
 ### ILLEGAL_VALUE_-_last_gc_cause_-_ILLEGAL_VALUE
