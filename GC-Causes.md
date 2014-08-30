@@ -21,7 +21,7 @@ Prior to java 8 you would see this if running with the `-Xaprof` setting. It wou
 
 ### JvmtiEnv_ForceGarbageCollection
 
-Something called the JVM tool interface function [ForceGarbageCollection](http://docs.oracle.com/javase/jp/8/platform/jvmti/jvmti.html#ForceGarbageCollection). 
+Something called the JVM tool interface function [ForceGarbageCollection](http://docs.oracle.com/javase/jp/8/platform/jvmti/jvmti.html#ForceGarbageCollection). Look at the `-agentlib` param to java to see what agents are configured.
 
 ### GCLocker_Initiated_GC
 ### Heap_Inspection_Initiated_GC
