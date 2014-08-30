@@ -42,6 +42,9 @@ GC was initiated before dumping the heap. For example you can trigger this with 
 Another common example would be clicking the Heap Dump button on the Monitor tab in [jvisualvm](http://docs.oracle.com/javase/7/docs/technotes/tools/share/jvisualvm.html).
 
 ### WhiteBox_Initiated_Young_GC
+
+Most likely you'll never see this value. Used for testing hotspot, it indicates something called `sun.hotspot.WhiteBox.youngGC()`. 
+
 ### No_GC
 ### Allocation_Failure
 ### Tenured_Generation_Full
