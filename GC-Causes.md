@@ -17,7 +17,7 @@ Most likely you'll never see this value. In debug builds of the jdk there is an 
 
 ### Allocation_Profiler
 
-Prior to java 8 you may see this if running with the `-Xaprof` setting.
+Prior to java 8 you would see this if running with the `-Xaprof` setting. It would be triggered just before the jvm exits. The `-Xaprof` option was removed in java 8.
 
 ### JvmtiEnv_ForceGarbageCollection
 ### GCLocker_Initiated_GC
