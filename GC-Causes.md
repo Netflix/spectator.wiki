@@ -46,6 +46,9 @@ Another common example would be clicking the Heap Dump button on the Monitor tab
 Most likely you'll never see this value. Used for testing hotspot, it indicates something called `sun.hotspot.WhiteBox.youngGC()`. 
 
 ### No_GC
+
+Included for completeness, but you should never see this value. Looks like it is mostly an implementation detail used to indicate the last cause before any GC has taken place.
+
 ### Allocation_Failure
 ### Tenured_Generation_Full
 ### Metadata_GC_Threshold
