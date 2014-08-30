@@ -52,3 +52,6 @@ Timer reporting the pause time for a GC event.
 * `cause`: cause that instigated GC ([javadoc](http://docs.oracle.com/javase/7/docs/jre/api/management/extension/com/sun/management/GarbageCollectionNotificationInfo.html#getGcCause())). For an explanation of common causes [see below](#gc-causes).
 
 ## GC Causes
+
+The various GC causes aren't well documented. The list provided here comes from the [gcCause.cpp](http://hg.openjdk.java.net/jdk8u/hs-dev/hotspot/file/999824269b71/src/share/vm/gc_interface/gcCause.cpp) file in the jdk and we include some information on what these mean for the application.
+
