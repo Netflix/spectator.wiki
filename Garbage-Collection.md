@@ -85,4 +85,9 @@ Something called [System.gc()](http://docs.oracle.com/javase/7/docs/api/java/lan
 ### G1_Humongous_Allocation
 ### Last_ditch_collection
 ### ILLEGAL_VALUE_-_last_gc_cause_-_ILLEGAL_VALUE
+
+Included for completeness, but you should never see this value.
+
 ### unknown_GCCause
+
+Included for completeness, but you should never see this value.
