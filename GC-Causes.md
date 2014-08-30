@@ -8,6 +8,9 @@ Something called [System.gc()](http://docs.oracle.com/javase/7/docs/api/java/lan
 * [sun.rmi.dgc.client.gcInterval](http://docs.oracle.com/javase/6/docs/technotes/guides/rmi/sunrmiproperties.html)
 
 ### FullGCAlot
+
+Most likely you'll never see this value. In debug builds of the jdk there is an option, `-XX:+FullGCALot`, that will trigger a full GC at a regular interval for testing purposes.
+
 ### ScavengeAlot
 ### Allocation_Profiler
 ### JvmtiEnv_ForceGarbageCollection
