@@ -22,7 +22,20 @@ The promotion rate measures how fast data is being moved from young generation i
 
 ### jvm.gc.liveDataSize
 
+The live data size is the size of the old generation after a major GC. The image below shows how the live data size view compares to a metric showing the current size of the memory pool:
+
+![Live Data Size](http://netflix.github.io/spectator/wiki/images/live_data_size.png)
+
+**Unit:** bytes
+
+**Dimensions:** n/a
+
 ### jvm.gc.maxDataSize
 
-### jvm.gc.pause
+Maximum size for the old generation. Primary use-case is for gaining perspective on the the live data size.
 
+**Unit:** bytes
+
+**Dimensions:** n/a
+
+### jvm.gc.pause
