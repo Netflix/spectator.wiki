@@ -50,6 +50,11 @@ Most likely you'll never see this value. Used for testing hotspot, it indicates 
 Included for completeness, but you should never see this value. Looks like it is mostly an implementation detail used to indicate the last cause before any GC has taken place.
 
 ### Allocation_Failure
+
+Usually this means that there is an allocation request that is bigger than the available space in young generation.
+
+On linux the jvm will trigger a GC if the kernel indicates there isn't much memory left via [mem_notify](http://lwn.net/Articles/267013/).
+
 ### Tenured_Generation_Full
 ### Metadata_GC_Threshold
 ### CMS_Generation_Full
