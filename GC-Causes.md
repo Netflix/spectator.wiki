@@ -13,6 +13,11 @@ Something called [System.gc()](http://docs.oracle.com/javase/7/docs/api/java/lan
 ### JvmtiEnv_ForceGarbageCollection
 ### GCLocker_Initiated_GC
 ### Heap_Inspection_Initiated_GC
+
+GC was initiated by an inspection operation on the heap. For example you can trigger this with [jmap](http://docs.oracle.com/javase/7/docs/technotes/tools/share/jmap.html):
+
+`$ jmap -histo:live <pid>`
+
 ### Heap_Dump_Initiated_GC
 
 GC was initiated before dumping the heap. For example you can trigger this with [jmap](http://docs.oracle.com/javase/7/docs/technotes/tools/share/jmap.html):
