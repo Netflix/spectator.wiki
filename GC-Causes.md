@@ -12,6 +12,9 @@ Something called [System.gc()](http://docs.oracle.com/javase/7/docs/api/java/lan
 Most likely you'll never see this value. In debug builds of the jdk there is an option, `-XX:+FullGCALot`, that will trigger a full GC at a regular interval for testing purposes.
 
 ### ScavengeAlot
+
+Most likely you'll never see this value. In debug builds of the jdk there is an option, `-XX:+ScavengeALot`, that will trigger a minor GC at a regular interval for testing purposes.
+
 ### Allocation_Profiler
 ### JvmtiEnv_ForceGarbageCollection
 ### GCLocker_Initiated_GC
