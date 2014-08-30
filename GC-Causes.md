@@ -16,6 +16,9 @@ Most likely you'll never see this value. In debug builds of the jdk there is an 
 Most likely you'll never see this value. In debug builds of the jdk there is an option, `-XX:+ScavengeALot`, that will trigger a minor GC at a regular interval for testing purposes.
 
 ### Allocation_Profiler
+
+Prior to java 8 you may see this if running with the `-Xaprof` setting.
+
 ### JvmtiEnv_ForceGarbageCollection
 ### GCLocker_Initiated_GC
 ### Heap_Inspection_Initiated_GC
