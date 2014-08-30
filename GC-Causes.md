@@ -77,6 +77,9 @@ This indicates you are using the adaptive size policy, `-XX:+UseAdaptiveSizePoli
 An evacuation pause is the most common young gen cause for G1 and indicates that it is copying live objects from one set of regions, young and sometimes young + old, to another set of regions. For more details see [Understanding G1 GC Logs](https://blogs.oracle.com/poonam/entry/understanding_g1_gc_logs).
 
 ### G1_Humongous_Allocation
+
+A humongous allocation is one where the size is greater than 50% of the G1 region size. Before a humongous allocation the jvm checks if it should do a routine [evacuation pause](#g1_evacuation_pause) without regard to the actual allocation size, but if triggered due to this check the cause will be listed as humongous allocation. This cause is also used for any collections used to free up enough space for the allocation. 
+
 ### Last_ditch_collection
 
 For perm gen (java 7 or earlier) and metaspace (java 8+) a last ditch collection will be triggered if an allocation fails and the memory pool cannot be expanded.
