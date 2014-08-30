@@ -51,7 +51,7 @@ Included for completeness, but you should never see this value. Looks like it is
 
 ### Allocation_Failure
 
-Usually this means that there is an allocation request that is bigger than the available space in young generation and will typically be associated with a minor GC. For G1 this will likely be a major GC and it is more common to see [G1_Evacuation_Pause](#G1_Evacuation_Pause) for routine minor collections.
+Usually this means that there is an allocation request that is bigger than the available space in young generation and will typically be associated with a minor GC. For G1 this will likely be a major GC and it is more common to see [G1_Evacuation_Pause](#g1_evacuation_pause) for routine minor collections.
 
 On linux the jvm will trigger a GC if the kernel indicates there isn't much memory left via [mem_notify](http://lwn.net/Articles/267013/).
 
