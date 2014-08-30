@@ -56,6 +56,11 @@ Usually this means that there is an allocation request that is bigger than the a
 On linux the jvm will trigger a GC if the kernel indicates there isn't much memory left via [mem_notify](http://lwn.net/Articles/267013/).
 
 ### Tenured_Generation_Full
+
+### Permanent_Generation_Full
+
+Not present in java 8. 
+
 ### Metadata_GC_Threshold
 ### CMS_Generation_Full
 ### CMS_Initial_Mark
@@ -73,6 +78,9 @@ An evacuation pause is the most common young gen cause for G1 and indicates that
 
 ### G1_Humongous_Allocation
 ### Last_ditch_collection
+
+For perm gen (java 7 or earlier) and metaspace (java 8+) a last ditch collection will be triggered if an allocation fails and the memory pool cannot be expanded.
+
 ### ILLEGAL_VALUE_-_last_gc_cause_-_ILLEGAL_VALUE
 
 Included for completeness, but you should never see this value.
