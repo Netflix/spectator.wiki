@@ -40,7 +40,7 @@ Maximum size for the old generation. Primary use-case is for gaining perspective
 
 ### jvm.gc.pause
 
-Timer reporting the pause time for a GC event. 
+Timer reporting the pause time for a GC event. All of the values reported are stop the world pauses.
 
 **Unit:**
 * `statistic=max`: seconds
@@ -55,3 +55,28 @@ Timer reporting the pause time for a GC event.
 
 The various GC causes aren't well documented. The list provided here comes from the [gcCause.cpp](http://hg.openjdk.java.net/jdk8u/hs-dev/hotspot/file/999824269b71/src/share/vm/gc_interface/gcCause.cpp) file in the jdk and we include some information on what these mean for the application.
 
+### System.gc__
+### FullGCAlot
+### ScavengeAlot
+### Allocation_Profiler
+### JvmtiEnv_ForceGarbageCollection
+### GCLocker_Initiated_GC
+### Heap_Inspection_Initiated_GC
+### Heap_Dump_Initiated_GC
+### WhiteBox_Initiated_Young_GC
+### No_GC
+### Allocation_Failure
+### Tenured_Generation_Full
+### Metadata_GC_Threshold
+### CMS_Generation_Full
+### CMS_Initial_Mark
+### CMS_Final_Remark
+### CMS_Concurrent_Mark
+### Old_Generation_Expanded_On_Last_Scavenge
+### Old_Generation_Too_Full_To_Scavenge
+### Ergonomics
+### G1_Evacuation_Pause
+### G1_Humongous_Allocation
+### Last_ditch_collection
+### ILLEGAL_VALUE_-_last_gc_cause_-_ILLEGAL_VALUE
+### unknown_GCCause
