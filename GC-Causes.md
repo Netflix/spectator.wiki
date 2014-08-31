@@ -47,7 +47,7 @@ Most likely you'll never see this value. Used for testing hotspot, it indicates 
 
 ### No_GC
 
-Included for completeness, but you should never see this value. Looks like it is mostly an implementation detail used to indicate the last cause before any GC has taken place.
+Used for CMS. Unfortunately when using the mbeans this is the cause that typically gets reported for a major GC.
 
 ### Allocation_Failure
 
@@ -56,6 +56,8 @@ Usually this means that there is an allocation request that is bigger than the a
 On linux the jvm will trigger a GC if the kernel indicates there isn't much memory left via [mem_notify](http://lwn.net/Articles/267013/).
 
 ### Tenured_Generation_Full
+
+Not used?
 
 ### Permanent_Generation_Full
 
@@ -66,20 +68,29 @@ Triggered as a result of an allocation failure in [PermGen](https://blogs.oracle
 Triggered as a result of an allocation failure in [Metaspace](https://blogs.oracle.com/poonam/entry/about_g1_garbage_collector_permanent). Metaspace replaced PermGen was added in java 8.
 
 ### CMS_Generation_Full
+
+Not used?
+
 ### CMS_Initial_Mark
 
-Initial mark phase of CMS, for more details see [Phases of CMS](https://blogs.oracle.com/jonthecollector/entry/hey_joe_phases_of_cms).
+Initial mark phase of CMS, for more details see [Phases of CMS](https://blogs.oracle.com/jonthecollector/entry/hey_joe_phases_of_cms). Unfortunately it doesn't appear to be reported via the mbeans and we just get [No_GC](#No_GC).
 
 ### CMS_Final_Remark
 
-Remark phase of CMS, for more details see [Phases of CMS](https://blogs.oracle.com/jonthecollector/entry/hey_joe_phases_of_cms).
+Remark phase of CMS, for more details see [Phases of CMS](https://blogs.oracle.com/jonthecollector/entry/hey_joe_phases_of_cms). Unfortunately it doesn't appear to be reported via the mbeans and we just get [No_GC](#No_GC).
 
 ### CMS_Concurrent_Mark
 
-Concurrent mark phase of CMS, for more details see [Phases of CMS](https://blogs.oracle.com/jonthecollector/entry/hey_joe_phases_of_cms).
+Concurrent mark phase of CMS, for more details see [Phases of CMS](https://blogs.oracle.com/jonthecollector/entry/hey_joe_phases_of_cms). Unfortunately it doesn't appear to be reported via the mbeans and we just get [No_GC](#No_GC).
 
 ### Old_Generation_Expanded_On_Last_Scavenge
+
+Not used?
+
 ### Old_Generation_Too_Full_To_Scavenge
+
+Not used?
+
 ### Ergonomics
 
 This indicates you are using the adaptive size policy, `-XX:+UseAdaptiveSizePolicy` and is on by default for recent versions, with the parallel collector (`-XX:+UseParallelGC`). For more details see [The Why of GC Ergonomics](https://blogs.oracle.com/jonthecollector/entry/the_unspoken_the_why_of).
