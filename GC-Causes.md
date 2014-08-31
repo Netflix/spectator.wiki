@@ -68,18 +68,21 @@ Triggered as a result of an allocation failure in [Metaspace](https://blogs.orac
 ### CMS_Generation_Full
 ### CMS_Initial_Mark
 
-Indicates the time taken for the initial mark phase of CMS. For more details see [Phases of CMS](https://blogs.oracle.com/jonthecollector/entry/hey_joe_phases_of_cms).
+Initial mark phase of CMS, for more details see [Phases of CMS](https://blogs.oracle.com/jonthecollector/entry/hey_joe_phases_of_cms).
 
 ### CMS_Final_Remark
 
-Indicates the time taken for the remark phase of CMS. For more details see [Phases of CMS](https://blogs.oracle.com/jonthecollector/entry/hey_joe_phases_of_cms).
+Remark phase of CMS, for more details see [Phases of CMS](https://blogs.oracle.com/jonthecollector/entry/hey_joe_phases_of_cms).
 
 ### CMS_Concurrent_Mark
+
+Concurrent mark phase of CMS, for more details see [Phases of CMS](https://blogs.oracle.com/jonthecollector/entry/hey_joe_phases_of_cms).
+
 ### Old_Generation_Expanded_On_Last_Scavenge
 ### Old_Generation_Too_Full_To_Scavenge
 ### Ergonomics
 
-This indicates you are using the adaptive size policy, `-XX:+UseAdaptiveSizePolicy`, with the parallel collector (`-XX:+UseParallelGC`). For more details see [The Unspoken - The Why of GC Ergonomics](https://blogs.oracle.com/jonthecollector/entry/the_unspoken_the_why_of).
+This indicates you are using the adaptive size policy, `-XX:+UseAdaptiveSizePolicy` and is on by default for recent versions, with the parallel collector (`-XX:+UseParallelGC`). For more details see [The Why of GC Ergonomics](https://blogs.oracle.com/jonthecollector/entry/the_unspoken_the_why_of).
 
 ### G1_Evacuation_Pause
 
