@@ -93,3 +93,23 @@ Timer reporting the pause time for a GC event. All of the values reported are st
 * `action`: action performed by the garbage collector ([javadoc](http://docs.oracle.com/javase/7/docs/jre/api/management/extension/com/sun/management/GarbageCollectionNotificationInfo.html#getGcAction())). There is no guarantee, but the typical values seen are `end_of_major_GC` and `end_of_minor_GC`. 
 * `cause`: cause that instigated GC ([javadoc](http://docs.oracle.com/javase/7/docs/jre/api/management/extension/com/sun/management/GarbageCollectionNotificationInfo.html#getGcCause())). For an explanation of common causes see the [[GC Causes]] page.
 
+## Alerting
+
+This section assumes the data is available in [Atlas](https://github.com/Netflix/atlas/wiki/), but users of other systems should be able to take the idea and make it work. For all of these alerts it is recommended to check them on instance. At Netflix that can be done by selecting the option in alert ui:
+
+ 
+
+### Max Pause Time
+
+Fire an alert if the maximum pause time is above some threshold. 
+
+```
+name,jvm.gc.pause,:eq,
+statistic,max,:eq,
+:and,
+:max,(,cause,),:by,
+2,:gt,
+$cause,:legend
+``` 
+
+Shoul
