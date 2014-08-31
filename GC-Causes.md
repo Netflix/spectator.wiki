@@ -73,15 +73,15 @@ Not used?
 
 ### CMS_Initial_Mark
 
-Initial mark phase of CMS, for more details see [Phases of CMS](https://blogs.oracle.com/jonthecollector/entry/hey_joe_phases_of_cms). Unfortunately it doesn't appear to be reported via the mbeans and we just get [No_GC](#No_GC).
+Initial mark phase of CMS, for more details see [Phases of CMS](https://blogs.oracle.com/jonthecollector/entry/hey_joe_phases_of_cms). Unfortunately it doesn't appear to be reported via the mbeans and we just get [No_GC](#no_gc).
 
 ### CMS_Final_Remark
 
-Remark phase of CMS, for more details see [Phases of CMS](https://blogs.oracle.com/jonthecollector/entry/hey_joe_phases_of_cms). Unfortunately it doesn't appear to be reported via the mbeans and we just get [No_GC](#No_GC).
+Remark phase of CMS, for more details see [Phases of CMS](https://blogs.oracle.com/jonthecollector/entry/hey_joe_phases_of_cms). Unfortunately it doesn't appear to be reported via the mbeans and we just get [No_GC](#no_gc).
 
 ### CMS_Concurrent_Mark
 
-Concurrent mark phase of CMS, for more details see [Phases of CMS](https://blogs.oracle.com/jonthecollector/entry/hey_joe_phases_of_cms). Unfortunately it doesn't appear to be reported via the mbeans and we just get [No_GC](#No_GC).
+Concurrent mark phase of CMS, for more details see [Phases of CMS](https://blogs.oracle.com/jonthecollector/entry/hey_joe_phases_of_cms). Unfortunately it doesn't appear to be reported via the mbeans and we just get [No_GC](#no_gc).
 
 ### Old_Generation_Expanded_On_Last_Scavenge
 
