@@ -1,0 +1,21 @@
+
+### Name
+
+Atlas requires at least a "name" for every metric and I try to ensure the name does two things:
+
+1. Describe the measurement, the obvious main purpose of the name.
+2. Be meaningful to aggregate using other dimensions.
+
+For the second point, tags are typically used for either dimensions that can be meaningfully aggregated and namespace which are really only meaningful for grouping. The "class" tag added for annotations is a good example of something that is a namespace tag, if you have multiple fields in the class, e.g., queueSize and inputRate, computing an aggregate like sum across them isn't meaningful.
+
+### Tag Values
+
+Keep values short and simple. For urls, viewing in the ui, etc I don't want to have really long names that are difficult to type, require horizontal scrolling, etc. This is most often an issue for the name, I would rather have a simple name that gets to the point something like "atlas.plugin.numMetricsReceived" than "com.netflix.monitoring.atlas.plugin.numMetricsReceived". I find that "${producer/source}.${category}.${name}" is usually enough to quickly filter to my stuff and a particular group as well as achieve the goal of having a meaningful aggregate with a base query that just restricts the name. In this example "com.netflix.monitoring" doesn't add anything useful and in my opinion it hurts other usability to like making it harder to remember and type in, adding clutter in the ui, making the urls longer, etc. Additional levels usually don't add much. I also really dislike repetition in names like some platform metrics "ZoneAwareLoadBalancer_LoadBalancer_atlas_publish_LoadBalancer_ChooseServer".
+
+### Camel Case
+
+Generally try to use camel case for names, mostly because it makes it more similar to java conventions for variable names and snmp has a similar convention. The prefix is kind of like a java package to satisfy the meaningful aggregate with just name and a bias towards brevity. Also for other values that are well established and only use valid characters it is probably better to stick with the common form, e.g., I would prefer "us-east-1" rather than "usEast1" because the first is more useful for directly interacting with Amazon.
+
+### Base Units
+
+Keep measurements in base units where possible. For example I would rather have all timers in seconds, disk sizes should be bytes, or network rates should be bytes/second. The reason is that for my uses this usually means the unit is obvious from the name. It also means the SI prefix shown on the graph images make more sense, e.g. 1k is 1 kilobyte not 1 kilo-megabyte.
