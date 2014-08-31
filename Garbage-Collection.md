@@ -1,16 +1,18 @@
-The GC module registers with the notification emitter of the [GarbageCollectorMXBean](http://www.fasterj.com/articles/gcnotifs.shtml) to provide some basic GC logging and metrics. For using it internally at see [[Netflix integration]].
+The GC module registers with the notification emitter of the [GarbageCollectorMXBean](http://www.fasterj.com/articles/gcnotifs.shtml) to provide some basic GC logging and metrics. For using it internally at see [[Netflix integration]]. Otherwise see the [getting started](#getting-started) section.
 
-## Requirements
+## Getting Started
+
+### Requirements
 
 This library relies on the notification emitter added in 7u4. For G1 it is recommended to be the latest version available. There are known issues prior to 7u40.
 
-## Dependencies
+### Dependencies
 
 ```
 com.netflix.spectator:spectator-ext-gc:latest.release
 ```
 
-## Start Reporting
+### Start Reporting
 
 Then in the initialization for the application:
 
@@ -20,6 +22,22 @@ import com.netflix.spectator.gc.GcLogger;
 // Keep a single instance of the logger
 GcLogger gc = new GcLogger();
 gc.start(null);
+```
+
+## Logging
+
+After GC events an INFO level log message will get reported using slf4j. The logger name is `com.netflix.spectator.gc.GcLogger` and the message will look like:
+
+```
+${GC_TYPE}: ${COLLECTOR_NAME}, id=${N}, at=${START_TIME}, duration=${T}ms, cause=[${CAUSE}], ${TOTAL_USAGE_BEFORE} => ${TOTAL_USAGE_AFTER} / ${MAX_SIZE} (${PERCENT_USAGE_BEFORE} => ${PERCENT_USAGE_AFTER})
+```
+
+The id can be used to verify events were not skipped or correlate with other sources like detailed GC logs. See [[GC causes]] for more details on the possible causes.
+
+Sample:
+
+```
+2014-08-31 02:02:24,724  INFO [com.netflix.spectator.gc.GcLogger] YOUNG: ParNew, id=5281, at=Sun Aug 31 02:02:24 UTC 2014, duration=2ms, cause=[Allocation Failure], 0.4G => 0.3G / 1.8G (24.3% => 16.6%)
 ```
 
 ## Metrics
