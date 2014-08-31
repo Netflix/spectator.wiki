@@ -97,7 +97,7 @@ Timer reporting the pause time for a GC event. All of the values reported are st
 
 This section assumes the data is available in [Atlas](https://github.com/Netflix/atlas/wiki/), but users of other systems should be able to take the idea and make it work. For all of these alerts it is recommended to check them on instance. At Netflix that can be done by selecting the option in alert ui:
 
-![On Instance Alerting](http://netflix.github.io/spectator/wiki/images/on_instance.png)
+> ![On Instance Alerting](http://netflix.github.io/spectator/wiki/images/on_instance.png)
 
 ### Max Pause Time
 
