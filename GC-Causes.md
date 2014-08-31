@@ -67,7 +67,13 @@ Triggered as a result of an allocation failure in [Metaspace](https://blogs.orac
 
 ### CMS_Generation_Full
 ### CMS_Initial_Mark
+
+Indicates the time taken for the initial mark phase of CMS. For more details see [Phases of CMS](https://blogs.oracle.com/jonthecollector/entry/hey_joe_phases_of_cms).
+
 ### CMS_Final_Remark
+
+Indicates the time taken for the remark phase of CMS. For more details see [Phases of CMS](https://blogs.oracle.com/jonthecollector/entry/hey_joe_phases_of_cms).
+
 ### CMS_Concurrent_Mark
 ### Old_Generation_Expanded_On_Last_Scavenge
 ### Old_Generation_Too_Full_To_Scavenge
