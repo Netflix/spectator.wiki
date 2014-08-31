@@ -1,3 +1,5 @@
+The GC module registers with the notification emitter of the [GarbageCollectorMXBean](http://www.fasterj.com/articles/gcnotifs.shtml) to provide some basic GC logging and metrics. 
+
 ## Metrics
 
 ### jvm.gc.allocationRate
