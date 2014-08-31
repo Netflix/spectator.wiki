@@ -1,10 +1,16 @@
 The GC module registers with the notification emitter of the [GarbageCollectorMXBean](http://www.fasterj.com/articles/gcnotifs.shtml) to provide some basic GC logging and metrics. For using it internally at see [[Netflix integration]].
 
-For other uses include the dependency:
+## Requirements
+
+This library relies on the notification emitter added in 7u4. For G1 it is recommended to be the latest version available. There are known issues prior to 7u40.
+
+## Dependencies
 
 ```
 com.netflix.spectator:spectator-ext-gc:latest.release
 ```
+
+## Start Reporting
 
 Then in the initialization for the application:
 
