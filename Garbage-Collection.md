@@ -1,4 +1,20 @@
-The GC module registers with the notification emitter of the [GarbageCollectorMXBean](http://www.fasterj.com/articles/gcnotifs.shtml) to provide some basic GC logging and metrics. 
+The GC module registers with the notification emitter of the [GarbageCollectorMXBean](http://www.fasterj.com/articles/gcnotifs.shtml) to provide some basic GC logging and metrics. For using it internally at see [[Netflix integration]].
+
+For other uses include the dependency:
+
+```
+com.netflix.spectator:spectator-ext-gc:latest.release
+```
+
+Then in the initialization for the application:
+
+```java
+import com.netflix.spectator.gc.GcLogger;
+...
+// Keep a single instance of the logger
+GcLogger gc = new GcLogger();
+gc.start(null);
+```
 
 ## Metrics
 
