@@ -1,4 +1,4 @@
-The GC module registers with the notification emitter of the [GarbageCollectorMXBean](http://www.fasterj.com/articles/gcnotifs.shtml) to provide some basic GC logging and metrics. For using it internally at see [[Netflix integration]]. Otherwise see the [getting started](#getting-started) section.
+The GC module registers with the notification emitter of the [GarbageCollectorMXBean](http://docs.oracle.com/javase/7/docs/api/java/lang/management/GarbageCollectorMXBean.html) to provide some basic GC logging and metrics.
 
 * [Getting started](#getting-started)
 * [Logging](#logging)
@@ -6,6 +6,8 @@ The GC module registers with the notification emitter of the [GarbageCollectorMX
 * [Alerting](#alerting)
 
 ## Getting Started
+
+For using it internally at see [[Netflix integration]], otherwise keep reading this section.
 
 ### Requirements
 
