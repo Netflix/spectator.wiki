@@ -101,15 +101,25 @@ This section assumes the data is available in [Atlas](https://github.com/Netflix
 
 ### Max Pause Time
 
-Fire an alert if the maximum pause time is above some threshold. 
+Example to trigger an alert if the [pause time](#jvm.gc.pause) exceeds 500 milliseconds:
 
 ```
 name,jvm.gc.pause,:eq,
 statistic,max,:eq,
 :and,
 :max,(,cause,),:by,
-2,:gt,
+0.5,:gt,
 $cause,:legend
 ``` 
 
-Shoul
+### Heap Pressure
+
+Example to trigger an alert if the [live data size](#jvm.gc.liveDataSize) is over 70% of the heap:
+
+```
+name,jvm.gc.liveDataSize,:eq,:max,
+name,jvm.gc.maxDataSize,:eq,:max,
+:div,100,:mul,
+70,:gt,
+percentUsed,:legend
+``` 
