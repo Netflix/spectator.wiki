@@ -26,7 +26,7 @@ gc.start(null);
 
 ## Logging
 
-After GC events an INFO level log message will get reported using slf4j. The logger name is `com.netflix.spectator.gc.GcLogger` and the message will look like:
+After GC events an INFO level log message will get reported using slf4j. This makes it easy to GC events in the context of other log messages for the application. The logger name is `com.netflix.spectator.gc.GcLogger` and the message will look like:
 
 ```
 ${GC_TYPE}: ${COLLECTOR_NAME}, id=${N}, at=${START_TIME}, duration=${T}ms, cause=[${CAUSE}], ${TOTAL_USAGE_BEFORE} => ${TOTAL_USAGE_AFTER} / ${MAX_SIZE} (${PERCENT_USAGE_BEFORE} => ${PERCENT_USAGE_AFTER})
