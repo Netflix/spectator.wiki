@@ -114,7 +114,7 @@ $cause,:legend
 
 ### Heap Pressure
 
-Example to trigger an alert if the [live data size](#jvmgcliveDataSize) is over 70% of the heap:
+Example to trigger an alert if the [live data size](#jvmgclivedatasize) is over 70% of the heap:
 
 ```
 name,jvm.gc.liveDataSize,:eq,:max,
