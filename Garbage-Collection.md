@@ -51,9 +51,11 @@ Sample:
 
 ### jvm.gc.allocationRate
 
-The allocation rate measures how fast the application is allocating memory. It is a counter that is incremented after a GC event by the amount:
+The allocation rate measures how fast the application is allocating memory. It is a counter that is incremented after a GC event by the amount `youngGen.sizeBeforeGC`. Technically, right now it is:
 
 `youngGen.sizeBeforeGC - youngGen.sizeAfterGC`
+
+However, `youngGen.sizeAfterGC` should be 0 and thus the size of young gen before the GC is the amount allocated since the previous GC event.
 
 **Unit:** bytes/second
 
