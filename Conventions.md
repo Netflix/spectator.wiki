@@ -1,3 +1,29 @@
+## Recommended
+
+### Use camel case
+
+* Used by snmp
+* Used by java
+* Helps improve consistency
+
+The exception to this rule is where there is an established common case. For example with Amazon regions it is preferred to use us-east-1 rather than usEast1 as it is the more common form.
+
+
+### Use base units
+
+Spectator makes this the default where possible, but cannot enforce it everywhere. 
+
+## Pitfalls
+
+### Dynamic names
+
+All metrics have a `name` attribute which should describe the measurement being collected. The name should be a constant value. 
+
+### Name mangling
+
+### Really long names
+
+Long names add little value and come with considerable cost.
 
 
 ### Name
