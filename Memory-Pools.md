@@ -20,7 +20,7 @@ Gauge reporting the current amount of memory used.
 **Unit:** bytes
 
 **Dimensions:**
-see [metric dimensions](#MetricDimensions)
+see [metric dimensions](#metric-dimensions)
 
 ### jvm.memory.committed
 
@@ -31,7 +31,7 @@ Gauge reporting the current amount of memory committed. From the [javadocs](http
 **Unit:** bytes 
 
 **Dimensions:**
-see [metric dimensions](#MetricDimensions)
+see [metric dimensions](#metric-dimensions)
 
 ### jvm.memory.max
 
@@ -42,7 +42,7 @@ Gauge reporting the max amount of memory that can be used. From the [javadocs](h
 **Unit:** bytes 
 
 **Dimensions:**
-see [metric dimensions](#MetricDimensions)
+see [metric dimensions](#metric-dimensions)
 
 ## Metric Dimensions
 
