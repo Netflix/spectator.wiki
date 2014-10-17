@@ -11,7 +11,7 @@ For using it internally at see [[Netflix integration]], otherwise keep reading t
 
 ### Requirements
 
-This library relies on the notification emitter added in 7u4. For G1 it is recommended to be the latest version available. There are known issues prior to 7u40.
+This library relies on the notification emitter added in 7u4. For G1 it is recommended to be on the latest version available. There are known issues prior to 7u40.
 
 ### Dependencies
 
