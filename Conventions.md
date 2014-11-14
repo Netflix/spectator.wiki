@@ -10,19 +10,19 @@ Historically tags have been used to play one of two roles:
 
 ## Example
 
-At a high level an id can be thought of as map with string keys and values that has one required key `name`. 
+At a high level an id can be thought of as map with string keys and values that has one required key `name`. An example showing cpu usage might look like:
 
 ```json
 {
-  "name": "snmp.cpuUser",
-  "nf.app": "foo",
+  "name":       "snmp.cpuUser",
+  "nf.app":     "foo",
   "nf.cluster": "foo-main",
-  "nf.asg": "foo-main-v001",
-  "nf.node": "i-12345678",
-  "nf.region": "us-west-2",
-  "nf.zone": "us-west-2a",
-  "nf.vmtype": "m1.xlarge",
-  "nf.ami": "ami-12345678"
+  "nf.asg":     "foo-main-v001",
+  "nf.node":    "i-12345678",
+  "nf.region":  "us-west-2",
+  "nf.zone":    "us-west-2a",
+  "nf.vmtype":  "m1.xlarge",
+  "nf.ami":     "ami-12345678"
 }
 ```
 
