@@ -14,7 +14,9 @@ At a high level an id can be thought of as map with string keys and values that 
 
 ```json
 {
-  "name":       "snmp.cpuUser",
+  "name":       "snmp.cpuUsage",
+  "id":         "user",
+
   "nf.app":     "foo",
   "nf.cluster": "foo-main",
   "nf.asg":     "foo-main-v001",
@@ -25,6 +27,8 @@ At a high level an id can be thought of as map with string keys and values that 
   "nf.ami":     "ami-12345678"
 }
 ```
+
+So in this example we have a CPU usage metric that can be broken down by where the time was spent such as user, system, idle, etc. In addition there are a number infrastructural dimensions to identify things like the application, machine, and data center. At Netflix the infrastructural dimensions are added automatically when reported and have a common `nf.` prefix. The publishing backend has additional restrictions for this prefix to ensure they have a common meaning across the company.
 
 ## Recommended
 
