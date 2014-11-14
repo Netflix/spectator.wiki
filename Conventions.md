@@ -30,6 +30,10 @@ At a high level an id can be thought of as map with string keys and values that 
 
 So in this example we have a CPU usage metric that can be broken down by where the time was spent such as user, system, idle, etc. In addition there are a number infrastructural dimensions to identify things like the application, machine, and data center. At Netflix the infrastructural dimensions are added automatically when reported and have a common `nf.` prefix. The publishing backend has additional restrictions for this prefix to ensure they have a common meaning across the company.
 
+## Names
+
+The `name` is probably one of the most contentious and varied in actual usage. At Netflix there are a lot of historical metrics where everything was mangled into the name and we have gradually moved to more dimensional structure, so looking at existing code doesn't necessarily indicate best practices. For the recommendations here the primary goal is to structure data in such a way that it is easier to work with in a dimensional time series system like [Atlas](https://github.com/netflix/atlas/wiki).
+
 ## Recommended
 
 ### Use camel case
