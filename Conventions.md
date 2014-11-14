@@ -34,6 +34,8 @@ So in this example we have a CPU usage metric that can be broken down by where t
 
 The `name` is probably one of the most contentious and varied in actual usage. At Netflix there are a lot of historical metrics where everything was mangled into the name and we have gradually moved to more dimensional structure, so looking at existing code doesn't necessarily indicate best practices. For the recommendations here the primary goal is to structure data in such a way that it is easier to work with in a dimensional time series system like [Atlas](https://github.com/netflix/atlas/wiki).
 
+# checkpoint
+
 ## Recommended
 
 ### Use camel case
