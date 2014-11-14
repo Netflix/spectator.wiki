@@ -1,3 +1,15 @@
+As most of the conventions in this section relate to naming, it is important to understand how the ids associated with values are structured. An id consists of a name and a set of tags:
+
+* `name`: is intended to be a description of the measurement being collected.
+* `tags`: are string key/value pairs to further classify the measurement and allow it to be queried more effectively.
+
+Historically tags have been used to play one of two roles:
+
+* *Dimensions*: dimensions are the primary use and it allows the data to be sliced and diced so it is possible to drill down into the data.
+* *Namespace*: similar to packages in Java in this mode it would be used to group related data. This type of usage is currently discouraged. 
+
+
+
 ## Recommended
 
 ### Use camel case
@@ -28,7 +40,7 @@ Long names add little value and come with considerable cost.
 
 ### Name
 
-Atlas requires at least a "name" for every metric and I try to ensure the name does two things:
+Spectator requires at least a "name" for every metric and I try to ensure the name does two things:
 
 1. Describe the measurement, the obvious main purpose of the name.
 2. Be meaningful to aggregate using other dimensions.
