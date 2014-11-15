@@ -56,6 +56,8 @@ public StartServer extends BaseServerLifecycleListener {
 
 ## Auto Plugin
 
+<span style="background:orange;"><b>Deprecated</b>: AutoBindSingleton are generally discouraged. It is recommended to use one of the other methods.</span>
+
 If you are only interested in getting the GC logging, there is a library with an auto-bind singleton that can be used:
 
 ```
