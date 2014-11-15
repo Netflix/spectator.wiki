@@ -14,7 +14,7 @@ If running at Netflix with the standard platform, use the `spectator-nflx-plugin
 com.netflix.spectator:spectator-nflx-plugin:0.14.2
 ```
 
-When configuring with governator specify the SpectatorModule:
+When configuring with governator specify the [SpectatorModule](http://netflix.github.io/spectator/javadoc/0.14.2/spectator-nflx-plugin/com/netflix/spectator/nflx/SpectatorModule.html):
 
 ```java
 Injector injector = LifecycleInjector.builder()
