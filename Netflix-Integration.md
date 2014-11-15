@@ -1,8 +1,8 @@
 When running at Netflix with the standard platform, use the `spectator-nflx-plugin` library to get bindings for internal tools like [Atlas](http://github.com/Netflix/atlas/wiki/) and Chronos. See the appropriate section for the type of project you are working on:
 
-* [[Netflix Integration#Libraries]]
-* [[Applications]], specifically standalone apps using governator directly.
-* [[Base Server]]
+* [Libraries](#libraries)
+* [Applications](#applications), specifically standalone apps using governator directly.
+* [Base Server](#baseserver)
 
 ## Libraries
 
@@ -44,7 +44,7 @@ public class Foo {
 
 ## Base Server
 
-Follow the steps for [[Applications]] only return the module from the `getAdditionalModules` method in the subclass of `BaseServerLifecycleListener`:
+Follow the steps for [Applications](#applications) only return the module from the `getAdditionalModules` method in the subclass of `BaseServerLifecycleListener`:
 
 ```java
 public StartServer extends BaseServerLifecycleListener {
