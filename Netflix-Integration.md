@@ -2,7 +2,7 @@ When running at Netflix with the standard platform, use the `spectator-nflx-plug
 
 * [Libraries](#libraries)
 * [Applications](#applications), specifically standalone apps using governator directly.
-* [Base Server](#baseserver)
+* [Base Server](#base-server)
 
 ## Libraries
 
