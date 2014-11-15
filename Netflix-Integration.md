@@ -12,7 +12,7 @@ For libraries, the only dependency that should be needed is:
 com.netflix.spectator:spectator-api:0.14.2
 ```
 
-The bindings to integrate internally should be include with the application.
+The bindings to integrate internally should be included with the application.
 
 ## Applications
 
