@@ -1,4 +1,4 @@
-When running at Netflix with the standard platform, use the `spectator-nflx-plugin` library to get bindings for internal tools like [Atlas](http://github.com/Netflix/atlas/wiki/) and Chronos. See the appropriate section for the type of project you are working on:
+``When running at Netflix with the standard platform, use the `spectator-nflx-plugin` library to get bindings for internal tools like [Atlas](http://github.com/Netflix/atlas/wiki/) and Chronos. See the appropriate section for the type of project you are working on:
 
 * [Libraries](#libraries)
 * [Applications](#applications), specifically standalone apps using governator directly.
@@ -56,7 +56,7 @@ public StartServer extends BaseServerLifecycleListener {
 
 ## Auto Plugin
 
-<span style="background-color:orange;"><b>Deprecated</b>: AutoBindSingleton are generally discouraged. It is recommended to use one of the other methods.</span>
+<span style="color:orange;"><b>Deprecated</b>: AutoBindSingleton are generally discouraged. It is recommended to use one of the other methods.</span>
 
 If you are only interested in getting the GC logging, there is a library with an auto-bind singleton that can be used:
 
