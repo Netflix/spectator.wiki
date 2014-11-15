@@ -1,6 +1,6 @@
 When running at Netflix with the standard platform, use the `spectator-nflx-plugin` library to get bindings for internal tools like [Atlas](http://github.com/Netflix/atlas/wiki/) and Chronos. See the appropriate section for the type of project you are working on:
 
-* [[#Libraries]]
+* [[Netflix Integration#Libraries]]
 * [[Applications]], specifically standalone apps using governator directly.
 * [[Base Server]]
 
