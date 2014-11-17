@@ -16,7 +16,7 @@ The bindings to integrate internally should be included with the application.
 
 ## Applications
 
-The application should include a dependency on the Netflix plugin:
+Application should include a dependency on the Netflix plugin:
 
 ```
 com.netflix.spectator:spectator-nflx-plugin:0.14.2
