@@ -7,7 +7,7 @@ The GC module registers with the notification emitter of the [GarbageCollectorMX
 
 ## Getting Started
 
-For using it internally at see [[Netflix integration]], otherwise keep reading this section.
+For using it internally at Netflix see the [[Netflix integration]] guide, otherwise keep reading this section.
 
 ### Requirements
 
