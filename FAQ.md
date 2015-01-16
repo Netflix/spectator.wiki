@@ -9,7 +9,7 @@ There is an automated check for backwards compatibility of the `com.netflix.spec
 
 ### How do I validate that Spectator is working?
 
-tbd
+There is some work to be done to add metrics observability into [Karyon](https://github.com/Netflix/karyon) that will make this easier.
 
 ### How do I debug Spectator?
 
