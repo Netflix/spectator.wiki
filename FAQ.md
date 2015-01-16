@@ -9,6 +9,12 @@ There is an automated check for backwards compatibility of the `com.netflix.spec
 
 ### How do I validate that Spectator is working?
 
+tbd
+
 ### How do I debug Spectator?
 
+tbd
+
 ### Should everything in the Spectator registry be automatically published to JMX?
+
+tbd
