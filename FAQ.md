@@ -17,4 +17,4 @@ tbd
 
 ### Should everything in the Spectator registry be automatically published to JMX?
 
-tbd
+It depends on the registry that it is bound to.  By default, it will just have counters in-memory.
