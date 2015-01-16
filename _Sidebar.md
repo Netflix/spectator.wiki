@@ -1,14 +1,14 @@
 * [[FAQ]]
 * [[Netflix Integration]]
 
-JVM
+**JVM**
 
 * [[Buffer Pools]]
 * [[Garbage Collection]]
     * [[GC Causes]]
 * [[Memory Pools]]
 
-Work in progress:
+**Work in Progress**
 
 * [[Home]]
 * [[Conventions]]
