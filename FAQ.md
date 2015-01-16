@@ -15,6 +15,6 @@ tbd
 
 tbd
 
-### Should everything in the Spectator registry be automatically published to JMX?
+### Is everything in the Spectator registry be automatically published to JMX?
 
-It depends on the registry that it is bound to.  By default, it will just have counters in-memory.
+It depends on the registry that it is bound to.  By default, it will just have counters in-memory.  If you bind to the servo, metrics2, or metrics3 registry implementation, they will expose data to JMX.  Basically, you just need to include one of those implementations in your classpath.  This is similar to a logger binding for slf4j.
