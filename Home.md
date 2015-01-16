@@ -1,1 +1,1 @@
-Welcome to the spectator wiki!
+Welcome to the Spectator wiki!
