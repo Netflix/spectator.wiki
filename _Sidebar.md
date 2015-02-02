@@ -2,14 +2,15 @@
 * [[Netflix Integration]]
 
 **JVM**
-
 * [[Buffer Pools]]
 * [[Garbage Collection]]
     * [[GC Causes]]
 * [[Memory Pools]]
 
-**Work in Progress**
+**Extensions**
+* [[Log4j2 Appender]]
 
+**Work in Progress**
 * [[Home]]
 * [[Conventions]]
 * Registries
