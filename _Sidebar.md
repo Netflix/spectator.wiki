@@ -1,13 +1,11 @@
 * [[FAQ]]
 * [[Netflix Integration]]
 
-**JVM**
+**Extensions**
 * [[Buffer Pools]]
 * [[Garbage Collection]]
     * [[GC Causes]]
 * [[Memory Pools]]
-
-**Extensions**
 * [[Log4j2 Appender]]
 
 **Work in Progress**
