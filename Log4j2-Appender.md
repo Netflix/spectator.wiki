@@ -1,4 +1,8 @@
-Custom appender for [log4j2](http://logging.apache.org/log4j/2.x/) to track the number of log messages reported. To use it simply add a dependency:
+Custom appender for [log4j2](http://logging.apache.org/log4j/2.x/) to track the number of log messages reported. 
+
+## Getting Started
+
+To use it simply add a dependency:
 
 ```
 com.netflix.spectator:spectator-ext-log4j2:0.17
