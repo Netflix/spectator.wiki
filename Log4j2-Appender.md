@@ -8,7 +8,16 @@ To use it simply add a dependency:
 com.netflix.spectator:spectator-ext-log4j2:0.17
 ```
 
-Then in the log4j config specify the `Spectator` appender:
+Then in your application initialization:
+
+```java
+SpectatorAppender.addToRootLogger(
+    Spectator.registry(), // Registry to use
+    "spectator",          // Name for the appender
+    false);               // Should stack traces be ignored?
+```
+
+This will add the appender to the root logger and register a listener so it will get re-added if the configuration changes. You can also use the appender by specifying it in the log4j2 configuration, but this will cause some of the loggers in Spectator to get created before log4j is properly initialized and result in some lost log messages. With that caveat in mind, if you need the additional flexibility of using the configuration then specify the `Spectator` appender:
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
