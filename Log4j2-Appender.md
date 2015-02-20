@@ -5,7 +5,7 @@ Custom appender for [log4j2](http://logging.apache.org/log4j/2.x/) to track the 
 To use it simply add a dependency:
 
 ```
-com.netflix.spectator:spectator-ext-log4j2:0.17
+com.netflix.spectator:spectator-ext-log4j2:0.20
 ```
 
 Then in your application initialization:
