@@ -1,4 +1,4 @@
-Quick smmary:
+Quick summary:
 
 1. Names
     * Describe the measurement being collected
