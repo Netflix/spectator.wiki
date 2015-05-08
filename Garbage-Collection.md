@@ -16,7 +16,7 @@ This library relies on the notification emitter added in 7u4, but there are know
 ### Dependencies
 
 ```
-com.netflix.spectator:spectator-ext-gc:0.20.0
+com.netflix.spectator:spectator-ext-gc:0.25.0
 ```
 
 ### Start Reporting
