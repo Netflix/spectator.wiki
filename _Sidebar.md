@@ -1,5 +1,6 @@
-* [[FAQ]]
+**Getting Started**
 * [[Netflix Integration]]
+* [[Testing]]
 
 **Extensions**
 * [[Buffer Pools]]
@@ -10,8 +11,8 @@
 
 **Work in Progress**
 * [[Home]]
+* [[FAQ]]
 * [[Conventions]]
-* [[Testing]]
 * Registries
     * [[Servo]]
     * [[Metrics]]
