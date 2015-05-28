@@ -39,3 +39,26 @@ public class FooTest {
   }
 }
 ```
+
+## Guice Test
+
+If using guice, then the `TestModule` can be used:
+
+```java
+public class FooTest {
+
+  private Foo foo;
+
+  @Before
+  public void init() {
+    Injector injector = Guice.createInjector(new TestModule());
+    foo = injector.getInstance(Foo.class);
+  }
+
+  @Test
+  public void doSomething() {
+    foo.doSomething();
+    Assert.assertEquals(1, registry.counter("foo").count());
+  }
+}
+```
