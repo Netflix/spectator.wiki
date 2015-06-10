@@ -30,3 +30,15 @@ public class Foo {
 ```
 
 Timers and distribution summaries accessed via the `TDigestRegistry` will be recorded to both the main registry and the digest registry.
+
+## Recommendations
+
+* Use digests sparingly. The digest structure will take more memory locally and have additional overhead compared to typical implementations. 
+
+## Known Issues
+
+* Only reports to kinesis for now. This will be changed after the configuration format is figured out.
+* There is still some debate about whether to control the access via the code and injecting the specific registry or using configuration. 
+* There is work in progress on having a fixed limit to protect both the local client and backends. If the limit is reached rollup policies would get triggered to gracefully degrade.
+* Can we support high level digest along with basic timer with more dimensionality. Still investigating pending the outcome of previous bullets.
+* Not yet supported via sidecar endpoints.
