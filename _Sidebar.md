@@ -9,6 +9,9 @@
 * [[Memory Pools]]
 * [[Log4j2 Appender]]
 
+**Registries**
+* [[TDigest]]
+
 **Work in Progress**
 * [[Home]]
 * [[FAQ]]
