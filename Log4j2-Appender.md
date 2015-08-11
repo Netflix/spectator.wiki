@@ -5,14 +5,15 @@ Custom appender for [log4j2](http://logging.apache.org/log4j/2.x/) to track the 
 To use it simply add a dependency:
 
 ```
-com.netflix.spectator:spectator-ext-log4j2:0.25.0
+com.netflix.spectator:spectator-ext-log4j2:0.29.0
 ```
 
 Then in your application initialization:
 
 ```java
+Registry registry = ...
 SpectatorAppender.addToRootLogger(
-    Spectator.registry(), // Registry to use
+    registry,             // Registry to use
     "spectator",          // Name for the appender
     false);               // Should stack traces be ignored?
 ```
