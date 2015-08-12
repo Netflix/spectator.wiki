@@ -50,5 +50,3 @@ when a collection of events happens together.
 }
 ```
 
-
-
