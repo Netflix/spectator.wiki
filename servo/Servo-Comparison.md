@@ -148,7 +148,8 @@ present. Since it is a weak reference, nothing will prevent an instance of
 
 ### BasicCounter
 
-See the general overview of [registration differences](#registration).
+See the general overview of [registration differences](#registration) and
+summary of [counter usage](Counter Usage).
 
 Servo:
 
@@ -159,6 +160,10 @@ public class Foo {
 
   public Foo(String id) {
     Monitors.registerObject(this, id);
+  }
+
+  public void doSomething() {
+    c.increment();
   }
 }
 ```
@@ -173,12 +178,89 @@ public class Foo {
   public Foo(Registry registry, String id) {
     c = registry.counter("name", "id", id);
   }
+
+  public void doSomething() {
+    c.increment();
+  }
 }
 ```
 
 ### BasicGauge
 
+See the general overview of [registration differences](#registration) and
+summary of [gauge usage](Gauge Usage).
+
+Servo:
+
+```java
+public class Foo {
+  private final BasicGauge g =
+    new BasicGauge(MonitorConfig.builder("name").build(),
+    this::getCurrentValue);
+
+  public Foo(String id) {
+    Monitors.registerObject(this, id);
+  }
+}
+```
+
+Spectator:
+
+```java
+public class Foo {
+  @Inject
+  public Foo(Registry registry, String id) {
+    Id gaugeId = registry.createId("name").withTag("id", id);
+    registry.gauge(gaugeId, this, (obj) -> obj.getCurrentValue());
+  }
+}
+```
+
 ### BasicTimer
+
+See the general overview of [registration differences](#registration) and
+summary of [timer usage](Timer Usage).
+
+Servo:
+
+```java
+public class Foo {
+  private final Timer t =
+    new BasicTimer(MonitorConfig.builder("name").build());
+
+  public Foo(String id) {
+    Monitors.registerObject(this, id);
+  }
+
+  public void doSomething() {
+    Stopwatch s = t.start();
+    try {
+      ...
+    } finally {
+      s.stop();
+    }
+  }
+}
+```
+
+Spectator:
+
+```java
+public class Foo {
+  private final Timer t;
+
+  @Inject
+  public Foo(Registry registry, String id) {
+    t = registry.timer("name", "id", id);
+  }
+
+  public void doSomething() {
+    t.record(() -> {
+      ...
+    });
+  }
+}
+```
 
 ### BasicDistributionSummary
 
