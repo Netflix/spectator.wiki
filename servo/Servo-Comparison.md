@@ -292,7 +292,7 @@ public class Foo {
 
   @Inject
   public Foo(Registry registry, String id) {
-    t = registry.distributionSummary("name", "id", id);
+    s = registry.distributionSummary("name", "id", id);
   }
 
   public void doSomething() {
@@ -341,7 +341,15 @@ Spectator:
 
 ### ContextualCounter
 
+Not supported. A fixed tag list for the context is too rigid and this class
+was never used much at Netflix. Future work being looked at in
+[issue-180](https://github.com/Netflix/spectator/issues/180).
+
 ### ContextualTimer
+
+Not supported. A fixed tag list for the context is too rigid and this class
+was never used much at Netflix. Future work being looked at in
+[issue-180](https://github.com/Netflix/spectator/issues/180).
 
 ### DoubleGauge
 
@@ -360,5 +368,7 @@ Spectator:
 ### NumberGauge
 
 ### StatsTimer
+
+Not supported, see [overview of differences](#more-opinionated).
 
 ### StepCounter
