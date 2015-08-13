@@ -21,7 +21,7 @@ public class Queue {
   }
 ```
 
-The primary call for a counter is calling increment when an event occurs:
+Then call increment when an event occurs:
 
 ```java
   public void insert(Object obj) {
