@@ -219,13 +219,19 @@ public class Foo {
 ### BasicTimer
 
 See the general overview of [registration differences](#registration) and
-summary of [timer usage](Timer Usage).
+summary of [timer usage](Timer Usage). Note in spectator the reported unit
+for timers is always seconds and cannot be changed. Seconds is the base unit
+and other units should only be used as a presentation detail. Servo allows
+the unit to be customized and defaults to milliseconds.
 
 Servo:
 
 ```java
 public class Foo {
-  private final Timer t = new BasicTimer(MonitorConfig.builder("name").build());
+  private final Timer t = new BasicTimer(
+    MonitorConfig.builder("name").build(),
+    TimeUnit.SECONDS,
+    Clock.WALL);
 
   public Foo(String id) {
     Monitors.registerObject(this, id);
@@ -372,3 +378,40 @@ was never used much at Netflix. Future work being looked at in
 Not supported, see [overview of differences](#more-opinionated).
 
 ### StepCounter
+
+See the general overview of [registration differences](#registration) and
+summary of [counter usage](Counter Usage).
+
+Servo:
+
+```java
+public class Foo {
+  private final Counter c =
+    new StepCounter(MonitorConfig.builder("name").build());
+
+  public Foo(String id) {
+    Monitors.registerObject(this, id);
+  }
+
+  public void doSomething() {
+    c.increment();
+  }
+}
+```
+
+Spectator:
+
+```java
+public class Foo {
+  private final Counter c;
+
+  @Inject
+  public Foo(Registry registry, String id) {
+    c = registry.counter("name", "id", id);
+  }
+
+  public void doSomething() {
+    c.increment();
+  }
+}
+```
