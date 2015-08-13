@@ -194,8 +194,8 @@ Servo:
 
 ```java
 public class Foo {
-  private final BasicGauge g =
-    new BasicGauge(MonitorConfig.builder("name").build(),
+  private final BasicGauge g = new BasicGauge(
+    MonitorConfig.builder("name").build(),
     this::getCurrentValue);
 
   public Foo(String id) {
@@ -225,8 +225,7 @@ Servo:
 
 ```java
 public class Foo {
-  private final Timer t =
-    new BasicTimer(MonitorConfig.builder("name").build());
+  private final Timer t = new BasicTimer(MonitorConfig.builder("name").build());
 
   public Foo(String id) {
     Monitors.registerObject(this, id);
@@ -264,9 +263,79 @@ public class Foo {
 
 ### BasicDistributionSummary
 
+See the general overview of [registration differences](#registration) and
+summary of [distribution summary usage](Distribution Summary Usage).
+
+Servo:
+
+```java
+public class Foo {
+  private final BasicDistributionSummary s = new BasicDistributionSummary(
+    MonitorConfig.builder("name").build());
+
+  public Foo(String id) {
+    Monitors.registerObject(this, id);
+  }
+
+  public void doSomething() {
+    ...
+    s.record(getValue());
+  }
+}
+```
+
+Spectator:
+
+```java
+public class Foo {
+  private final DistributionSummary s;
+
+  @Inject
+  public Foo(Registry registry, String id) {
+    t = registry.distributionSummary("name", "id", id);
+  }
+
+  public void doSomething() {
+    ...
+    s.record(getValue());
+  }
+}
+```
+
 ### BasicInformational
 
+Not supported, see [overview of differences](#more-opinionated).
+
 ### BasicStopwatch
+
+There isn't an explicit stopwatch class in spectator. Just use a timing
+call directly. 
+
+Servo:
+
+```java
+  public void doSomething() {
+    Stopwatch s = timer.start();
+    try {
+      ...
+    } finally {
+      s.stop();
+    }
+  }
+```
+
+Spectator:
+
+```java
+  public void doSomething() {
+    final long s = System.nanoTime();
+    try {
+      ...
+    } finally {
+      timer.record(System.nanoTime() - s, TimeUnit.NANOSECONDS);
+    }
+  }
+```
 
 ### BucketTimer
 
