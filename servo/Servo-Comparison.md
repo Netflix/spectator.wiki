@@ -39,7 +39,110 @@ use-cases feel free to continue using it.
 
 ### Registration
 
-First read through the [servo docs on registration](https://github.com/Netflix/servo/wiki/Getting-Started#registration-of-metrics). 
+First read through the [servo docs on registration](https://github.com/Netflix/servo/wiki/Getting-Started#registration-of-metrics). In servo if you have a
+class like:
+
+```java
+public class Foo {
+
+  private AtomicInteger gauge;
+  private Counter counter;
+
+  public Foo(String id) {
+    gauge = new AtomicInteger();
+    counter = new BasicCounter(MonitorConfig.builder("counter").build());
+    Monitors.registerObject(id, this);
+  }
+
+  @Monitor(name = "gauge", type = DataSourceType.GAUGE)
+  private int gauge() {
+    return gauge.get();
+  }
+
+  public void doSomething() {
+    ...
+  }
+}
+```
+
+The state of the class is in the member variables of an instance of `Foo`.
+If multiple instances of class `Foo` are created with the same value for `id`,
+then the last one will overwrite the others for the registration. So the
+values getting reported will only be from the last instance registered. Also
+the registry has a reference to the instance of `Foo` so it will never go
+away.
+
+For counters and timers one way to get around this is to use
+[DynamicCounter](#dynamiccounter) and [DynamicTimer](#dynamictimer)
+respectively. Those classes will automatically handle the registration and
+expire if there is no activity. They also get used for cases where the set
+of dimensions is not known up front.
+
+Gauges need to sample the state of something so they need to have a reference
+to an object that contains the state. So the user would need to ensure that
+only a single copy was registered leading to patterns like:
+
+```java
+class Foo {
+
+  private static FooStats {
+
+    private AtomicInteger gauge;
+    private Counter counter;
+
+    public FooStats(String id) {
+      gauge = new AtomicInteger();
+      counter = new BasicCounter(MonitorConfig.builder("counter").build());
+      Monitors.registerObject(id, this);
+    }
+
+    @Monitor(name = "gauge", type = DataSourceType.GAUGE)
+    private int gauge() {
+      return gauge.get();
+    }
+  }
+
+  private static ConcurrentMap<String, FooStats> STATS =
+    new ConcurrentMap<>();
+
+  private final FooStats stats;
+
+  public Foo(String id) {
+    stats = STATS.computeIfAbsent(id, (i) -> new FooStats(i));
+  }
+
+  public void doSomething() {
+    ...
+    stats.update();
+  }
+}
+```
+
+This ensures that there is a single copy for a given id. 
+
+```java
+public class Foo {
+
+  private AtomicInteger gauge;
+  private Counter counter;
+
+  public Foo(Registry registry, String id) {
+    Id gaugeId = registry.createId("gauge").withTag("id", id);
+    gauge = registry.gauge(gaugeId, new AtomicInteger());
+    counter = registry.counter("counter", "id", id);
+  }
+
+  public void doSomething() {
+    ...
+  }
+}
+```
+
+In this example everything using the same registry will get the same counter
+instance if the same id is used. For the gauge the state the registry will
+keep a weak reference and will sum the values if multiple instances are
+present. Since it is a weak reference, nothing will prevent an instance of
+`Foo` from getting garbage collected.
 
 ### Annotations
 
