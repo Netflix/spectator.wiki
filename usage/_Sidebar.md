@@ -5,7 +5,7 @@
     * [Counters](Counter-Usage)
     * [Timers](Timer-Usage)
     * [[Distribution Summaries]]
-    * [[Gauges]]
+    * [Gauges](Gauge-Usage)
 * [[Performance Considerations]]
 
 
