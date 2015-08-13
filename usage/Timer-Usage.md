@@ -3,7 +3,7 @@ A timer is used to measure how long some event is taking. Two types of timers
 are supported:
 
 * `Timer`: for frequent short duration events.
-* `LongDurationTimer`: for long running tasks.
+* `LongTaskTimer`: for long running tasks.
 
 The long duration timer is setup so that you can track the time while an
 event being measured is still running. A regular timer just records the
@@ -73,14 +73,14 @@ also been done using a lambda:
   }
 ```
 
-# LongDurationTimer
+# LongTaskTimer
 
 To get started create an instance using the registry:
 
 ```java
 public class MetadataService {
 
-  private final LongDurationTimer metadataRefresh;
+  private final LongTaskTimer metadataRefresh;
 
   @Inject
   public MetadataService(Registry registry) {
