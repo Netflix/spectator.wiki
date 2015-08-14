@@ -146,6 +146,14 @@ present. Since it is a weak reference, nothing will prevent an instance of
 
 ### Annotations
 
+Annotations are not supported, use the appropriate meter type:
+
+| DataSourceType | Spectator Alternative  |
+|----------------|------------------------|
+| COUNTER        | [Counter Usage]        |
+| GAUGE          | [Gauge Usage]          |
+| INFORMATIONAL  | Not supported          |
+
 ### BasicCounter
 
 See the general overview of [registration differences](#registration) and
