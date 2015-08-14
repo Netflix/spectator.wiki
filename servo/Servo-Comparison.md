@@ -508,7 +508,7 @@ public class Foo {
   public void doSomething(Context ctxt) {
     final long d = ctxt.getDurationMillis();
 
-    // Keeping the reference to the counter avoids additional allocations
+    // Keeping the reference to the timer avoids additional allocations
     // to create the id object and the lookup cost
     staticTimer.record(d, TimeUnit.MILLISECONDS);
 
@@ -516,7 +516,7 @@ public class Foo {
     registry.timer("dynamicId", "id", id, "foo", ctxt.getFoo())
       .record(d, TimeUnit.MILLISECONDS);
 
-    // This will update the same counter as the line above, but the base part
+    // This will update the same timer as the line above, but the base part
     // of the id is precomputed to make it cheaper to construct the id.
     registry.timer(dynamicId.withTag("foo", ctxt.getFoo()))
       .record(d, TimeUnit.MILLISECONDS);
