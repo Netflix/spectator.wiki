@@ -404,6 +404,57 @@ public class Foo {
 
 ### DynamicCounter
 
+See the general overview of [registration differences](#registration) and
+summary of [counter usage](Counter Usage).
+
+Servo:
+
+```java
+public class Foo {
+
+  private final String id;
+
+  public Foo(String id) {
+    this.id = id;
+  }
+
+  public void doSomething(Context ctxt) {
+    DynamicCounter.increment("staticId", "id", id);
+    DynamicCounter.increment("dynamicId", "id", id, "foo", ctxt.getFoo());
+  }
+}
+```
+
+Spectator:
+
+```java
+public class Foo {
+  private final Registry registry;
+  private final Counter staticCounter;
+  private final Id dynamicId;
+
+  @Inject
+  public Foo(Registry registry, String id) {
+    this.registry = registry;
+    staticCounter = registry.counter("staticId", "id", id);
+    dynamicId = registry.createId("dynamicId", "id", id);
+  }
+
+  public void doSomething(Context ctxt) {
+    // Keeping the reference to the counter avoids additional allocations
+    // to create the id object and the lookup cost
+    staticCounter.increment();
+
+    // If the id is dynamic it must be looked up
+    registry.counter("dynamicId", "id", id, "foo", ctxt.getFoo()).increment();
+
+    // This will update the same counter as the line above, but the base part
+    // of the id is precomputed to make it cheaper to construct the id.
+    registry.counter(dynamicId.withTag("foo", ctxt.getFoo())).increment();
+  }
+}
+```
+
 ### DynamicTimer
 
 ### LongGauge
