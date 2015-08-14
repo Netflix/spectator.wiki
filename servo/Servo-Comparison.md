@@ -150,8 +150,8 @@ Annotations are not supported, use the appropriate meter type:
 
 | DataSourceType | Spectator Alternative  |
 |----------------|------------------------|
-| COUNTER        | [Counter Usage]        |
-| GAUGE          | [Gauge Usage]          |
+| COUNTER        | [[Counter Usage]]      |
+| GAUGE          | [[Gauge Usage]]        |
 | INFORMATIONAL  | Not supported          |
 
 ### BasicCounter
