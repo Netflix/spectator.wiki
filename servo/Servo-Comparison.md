@@ -359,6 +359,38 @@ was never used much at Netflix. Future work being looked at in
 
 ### DoubleGauge
 
+See the general overview of [registration differences](#registration) and
+summary of [gauge usage](Gauge Usage).
+
+Servo:
+
+```java
+public class Foo {
+  private final DoubleGauge g = new DoubleGauge(
+    MonitorConfig.builder("name").build());
+
+  public Foo(String id) {
+    Monitors.registerObject(this, id);
+  }
+}
+```
+
+Spectator:
+
+```java
+import com.google.common.util.concurrent.AtomicDouble;
+
+public class Foo {
+  private final AtomicDouble v;
+
+  @Inject
+  public Foo(Registry registry, String id) {
+    Id gaugeId = registry.createId("name").withTag("id", id);
+    v = registry.gauge(gaugeId, new AtomicDouble());
+  }
+}
+```
+
 ### DurationTimer
 
 ### DynamicCounter
@@ -367,11 +399,71 @@ was never used much at Netflix. Future work being looked at in
 
 ### LongGauge
 
+See the general overview of [registration differences](#registration) and
+summary of [gauge usage](Gauge Usage).
+
+Servo:
+
+```java
+public class Foo {
+  private final LongGauge g = new LongGauge(
+    MonitorConfig.builder("name").build());
+
+  public Foo(String id) {
+    Monitors.registerObject(this, id);
+  }
+}
+```
+
+Spectator:
+
+```java
+public class Foo {
+  private final AtomicLong v;
+
+  @Inject
+  public Foo(Registry registry, String id) {
+    Id gaugeId = registry.createId("name").withTag("id", id);
+    v = registry.gauge(gaugeId, new AtomicLong());
+  }
+}
+```
+
 ### MonitorConfig
 
 ### MonitoredCache
 
 ### NumberGauge
+
+See the general overview of [registration differences](#registration) and
+summary of [gauge usage](Gauge Usage).
+
+Servo:
+
+```java
+public class Foo {
+  private final NumberGauge g = new NumberGauge(
+    MonitorConfig.builder("name").build(), new AtomicLong());
+
+  public Foo(String id) {
+    Monitors.registerObject(this, id);
+  }
+}
+```
+
+Spectator:
+
+```java
+public class Foo {
+  private final AtomicLong v;
+
+  @Inject
+  public Foo(Registry registry, String id) {
+    Id gaugeId = registry.createId("name").withTag("id", id);
+    v = registry.gauge(gaugeId, new AtomicLong());
+  }
+}
+```
 
 ### StatsTimer
 
