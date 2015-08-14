@@ -430,12 +430,14 @@ Spectator:
 ```java
 public class Foo {
   private final Registry registry;
+  private final String id;
   private final Counter staticCounter;
   private final Id dynamicId;
 
   @Inject
   public Foo(Registry registry, String id) {
     this.registry = registry;
+    this.id = id;
     staticCounter = registry.counter("staticId", "id", id);
     dynamicId = registry.createId("dynamicId", "id", id);
   }
@@ -456,6 +458,71 @@ public class Foo {
 ```
 
 ### DynamicTimer
+
+See the general overview of [registration differences](#registration) and
+summary of [timer usage](Timer Usage).
+
+Servo:
+
+```java
+public class Foo {
+
+  private final String id;
+  private final MonitorConfig staticId = MonitorConfig.builder
+
+  public Foo(String id) {
+    this.id = id;
+    staticId = MonitorConfig.builder("staticId").withTag("id", id).build();
+  }
+
+  public void doSomething(Context ctxt) {
+    final long d = ctxt.getDurationMillis();
+    DynamicTimer.record(staticId, TimeUnit.SECONDS, d, TimeUnit.MILLISECONDS);
+
+    MonitorConfig dynamicId = MonitorConfig.builder("dynamicId")
+      .withTag("id", id)
+      .withTag("foo", ctxt.getFoo())
+      .build();
+    DynamicTimer.record(dynamicId, TimeUnit.SECONDS, d, TimeUnit.MILLISECONDS);
+  }
+}
+```
+
+Spectator:
+
+```java
+public class Foo {
+  private final Registry registry;
+  private final String id;
+  private final Timer staticTimer;
+  private final Id dynamicId;
+
+  @Inject
+  public Foo(Registry registry, String id) {
+    this.registry = registry;
+    this.id = id;
+    staticTimer = registry.counter("staticId", "id", id);
+    dynamicId = registry.createId("dynamicId", "id", id);
+  }
+
+  public void doSomething(Context ctxt) {
+    final long d = ctxt.getDurationMillis();
+
+    // Keeping the reference to the counter avoids additional allocations
+    // to create the id object and the lookup cost
+    staticTimer.record(d, TimeUnit.MILLISECONDS);
+
+    // If the id is dynamic it must be looked up
+    registry.timer("dynamicId", "id", id, "foo", ctxt.getFoo())
+      .record(d, TimeUnit.MILLISECONDS);
+
+    // This will update the same counter as the line above, but the base part
+    // of the id is precomputed to make it cheaper to construct the id.
+    registry.timer(dynamicId.withTag("foo", ctxt.getFoo()))
+      .record(d, TimeUnit.MILLISECONDS);
+  }
+}
+```
 
 ### LongGauge
 
