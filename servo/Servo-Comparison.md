@@ -118,7 +118,8 @@ class Foo {
 }
 ```
 
-This ensures that there is a single copy for a given id. 
+This ensures that there is a single copy for a given id. In spectator this
+example would look like: 
 
 ```java
 public class Foo {
@@ -138,8 +139,8 @@ public class Foo {
 }
 ```
 
-In this example everything using the same registry will get the same counter
-instance if the same id is used. For the gauge the state the registry will
+Everything using the same registry will get the same counter
+instance if the same id is used. For the gauge the registry will
 keep a weak reference and will sum the values if multiple instances are
 present. Since it is a weak reference, nothing will prevent an instance of
 `Foo` from getting garbage collected.
