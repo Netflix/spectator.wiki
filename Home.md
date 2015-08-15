@@ -1,16 +1,13 @@
-Simple library for instrumenting code to record dimensional time series. 
+Simple library for instrumenting code to record dimensional time series. If
+you are new to the library it is highly recommended to read the pages in the
+*Getting Started* section on the sidebar.
 
-## Dependencies
+At a minimum you will need to:
 
-To instrument your code you need to depend on the api library. This provides the minimal interfaces
-for you to code against and build test cases. For gradle:
-
-```
-com.netflix.spectator:spectator-api:0.30.0
-```
-
-If running at Netflix with the standard platform, see the
-[[Netflix Integration]] page.
-
-## Instrumenting Code
+1. Depend on the api library. It is in maven central, for gradle the dependency
+   would be `com.netflix.spectator:spectator-api:0.30.0`.
+2. Instrument some code, see the usage guides for [counters](Counter-Usage),
+   [timers](Timer-Usage), and [gauges](Gauge-Usage).
+3. Pick a registry to bind to when initializing the application. See the sidebar
+   for a list of available registries.
 
