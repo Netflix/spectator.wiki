@@ -85,7 +85,7 @@ only a single copy was registered leading to patterns like:
 ```java
 class Foo {
 
-  private static FooStats {
+  private static class FooStats {
 
     private AtomicInteger gauge;
     private Counter counter;
@@ -102,8 +102,8 @@ class Foo {
     }
   }
 
-  private static ConcurrentMap<String, FooStats> STATS =
-    new ConcurrentMap<>();
+  private static ConcurrentHashMap<String, FooStats> STATS =
+    new ConcurrentHashMap<>();
 
   private final FooStats stats;
 
@@ -168,7 +168,7 @@ public class Foo {
     new BasicCounter(MonitorConfig.builder("name").build());
 
   public Foo(String id) {
-    Monitors.registerObject(this, id);
+    Monitors.registerObject(id, this);
   }
 
   public void doSomething() {
@@ -208,7 +208,7 @@ public class Foo {
     this::getCurrentValue);
 
   public Foo(String id) {
-    Monitors.registerObject(this, id);
+    Monitors.registerObject(id, this);
   }
 }
 ```
@@ -220,7 +220,7 @@ public class Foo {
   @Inject
   public Foo(Registry registry, String id) {
     Id gaugeId = registry.createId("name").withTag("id", id);
-    registry.gauge(gaugeId, this, (obj) -> obj.getCurrentValue());
+    registry.gauge(gaugeId, this, Foo::getCurrentValue);
   }
 }
 ```
@@ -238,12 +238,10 @@ Servo:
 ```java
 public class Foo {
   private final Timer t = new BasicTimer(
-    MonitorConfig.builder("name").build(),
-    TimeUnit.SECONDS,
-    Clock.WALL);
+    MonitorConfig.builder("name").build(), TimeUnit.SECONDS);
 
   public Foo(String id) {
-    Monitors.registerObject(this, id);
+    Monitors.registerObject(id, this);
   }
 
   public void doSomething() {
@@ -289,7 +287,7 @@ public class Foo {
     MonitorConfig.builder("name").build());
 
   public Foo(String id) {
-    Monitors.registerObject(this, id);
+    Monitors.registerObject(id, this);
   }
 
   public void doSomething() {
@@ -379,7 +377,7 @@ public class Foo {
     MonitorConfig.builder("name").build());
 
   public Foo(String id) {
-    Monitors.registerObject(this, id);
+    Monitors.registerObject(id, this);
   }
 }
 ```
@@ -468,7 +466,7 @@ Servo:
 public class Foo {
 
   private final String id;
-  private final MonitorConfig staticId = MonitorConfig.builder
+  private final MonitorConfig staticId;
 
   public Foo(String id) {
     this.id = id;
@@ -501,7 +499,7 @@ public class Foo {
   public Foo(Registry registry, String id) {
     this.registry = registry;
     this.id = id;
-    staticTimer = registry.counter("staticId", "id", id);
+    staticTimer = registry.timer("staticId", "id", id);
     dynamicId = registry.createId("dynamicId", "id", id);
   }
 
@@ -537,7 +535,7 @@ public class Foo {
     MonitorConfig.builder("name").build());
 
   public Foo(String id) {
-    Monitors.registerObject(this, id);
+    Monitors.registerObject(id, this);
   }
 }
 ```
@@ -573,7 +571,7 @@ public class Foo {
     MonitorConfig.builder("name").build(), new AtomicLong());
 
   public Foo(String id) {
-    Monitors.registerObject(this, id);
+    Monitors.registerObject(id, this);
   }
 }
 ```
@@ -609,7 +607,7 @@ public class Foo {
     new StepCounter(MonitorConfig.builder("name").build());
 
   public Foo(String id) {
-    Monitors.registerObject(this, id);
+    Monitors.registerObject(id, this);
   }
 
   public void doSomething() {
