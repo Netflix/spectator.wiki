@@ -1,4 +1,5 @@
 **Getting Started**
+* [Overview](Home)
 * Meter Types
     * [Counters](Counter-Usage)
     * [Timers](Timer-Usage)
