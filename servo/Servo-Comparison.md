@@ -392,6 +392,58 @@ Spectator:
 
 ### BucketTimer
 
+See the general overview of [registration differences](#registration) and
+summary of [sandbox documentation](Sandbox). Note in spectator BucketTimer is
+provided in the sandbox extension library and may change in future as we
+gain more experience using it.
+
+Servo:
+
+```java
+public class Foo {
+  private final Timer t = new BucketTimer(
+    MonitorConfig.builder("name").build(),
+    new BucketConfig.Builder()
+      .withTimeUnit(TimeUnit.MILLISECONDS)
+      .withBuckets(new long[] { 500, 2500, 5000, 10000 })
+      .build());
+
+  public Foo(String id) {
+    Monitors.registerObject(id, this);
+  }
+
+  public void doSomething() {
+    Stopwatch s = t.start();
+    try {
+      ...
+    } finally {
+      s.stop();
+    }
+  }
+}
+```
+
+Spectator:
+
+```java
+public class Foo {
+  private final Timer t;
+
+  @Inject
+  public Foo(Registry registry, String id) {
+    Id timerId = registry.createId("name", "id", id);
+    BucketFunction f = BucketFunctions.latency(10, TimeUnit.SECONDS);
+    t = BucketTimer.get(registry, timerId, f);
+  }
+
+  public void doSomething() {
+    t.record(() -> {
+      ...
+    });
+  }
+}
+```
+
 ### ContextualCounter
 
 Not supported. A fixed tag list for the context is too rigid and this class
