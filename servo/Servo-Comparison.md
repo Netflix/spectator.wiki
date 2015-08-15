@@ -12,20 +12,60 @@ for both servo and spectator.
 
 ## Differences
 
+This section provides a quick summary of the differences.
 
 ### Simpler API
 
-### More opinionated
+Servo gives the user a lot of control, but this makes it hard to use
+correctly. For example, to create a counter the user needs to understand
+the tradeoffs and choose between:
 
-timer units
-percentiles
-non-numeric data
+* [BasicCounter](#basiccounter)
+* [DynamicCounter](#dynamiccounter)
+* [ContextualCounter](#contextualcounter)
+* [StepCounter](#stepcounter)
 
-### Pluggable registries
+Further each of these can impact how data is reported to observers. The
+spectator API focuses on the constructs a user needs to instrument the
+code. In spectator the user would always use the registry to create a
+[Counter](Counter-Usage). The implementation details are left up to the
+registry.
+
+The [registration](#registration) is simpler as well to avoid common pitfalls
+when using servo like overwriting a registered object.
+
+### More Focused
+
+The goal of spectator is instrumenting code to send to a dimensional
+time-series system like [Atlas](https://github.com/Netflix/atlas/wiki).
+Servo has goals of staying compatible with a number of legacy libraries
+and naming formats, exposing data to JMX, etc. Examples of how this
+influences decisions:
+
+* No support for non-numeric data. Servo supported this for exposing to JMX.
+  Exposing the numeric data registered in spectator to JMX can be done
+  using a registry that supports it, but there is no goal to be a general
+  interface for exposing arbitrary data in JMX.
+* No support for customizeable time units when reporting timer data. Base
+  units should always be used for reporting and conversions can be performed
+  in the presentation layer if needed. It also avoids a lot of the confusion
+  around the timer unit for the data and issues like creating aggregates that
+  are meaningless because of mixed units.
+
+It is better to have a simple way to get correct and easy to reason about
+data to the backend than many options. If you want more knobs, then you can use
+Servo.
 
 ### DI Friendly
 
-### Testing
+When servo was original written dependency injection was not heavily used
+at Netflix. Further servo needed to stay compatible with a number of use-cases
+that were heavily static.
+
+While spectator does have a static registry that can be used, the recommended
+way is to create a registry and inject it either manually or via a framework
+into the classes that need it. This also makes it much easier to
+[test in isolation](Testing).
 
 ## Migration
 
