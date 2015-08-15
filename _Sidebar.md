@@ -17,5 +17,6 @@
 * [[Log4j2 Appender]]
 
 **Registries**
+* [Metrics3](Metrics3-Registry)
 * [Servo](Servo-Registry)
 * [[TDigest]]
