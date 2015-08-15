@@ -42,7 +42,7 @@ public class Queue {
 > in object there will be a reference to `this`:
 >
 > ```java
-> registry.gauge("queue.size", this, (obj) -> size());
+> registry.gauge("queue.size", this, obj -> size());
 > ```
 
 ## Using Reflection
