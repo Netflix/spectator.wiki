@@ -6,7 +6,7 @@ public class Foo {
   private final Counter counter;
 
   @Inject
-  public Foo(ExtendedRegistry registry) {
+  public Foo(Registry registry) {
     counter = registry.counter("foo");
   }
 
@@ -23,12 +23,12 @@ A basic standalone test class would look something like:
 ```java
 public class FooTest {
 
-  private ExtendedRegistry registry;
+  private Registry registry;
   private Foo foo;
 
   @Before
   public void init() {
-    registry = new ExtendedRegistry(new DefaultRegistry());
+    registry = new DefaultRegistry();
     foo = new Foo(registry);
   }
 
