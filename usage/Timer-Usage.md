@@ -25,7 +25,7 @@ a long duration timer.
 
 chart
 
-# Timer
+## Timer
 
 To get started create an instance using the registry:
 
@@ -73,7 +73,7 @@ also been done using a lambda:
   }
 ```
 
-# LongTaskTimer
+## LongTaskTimer
 
 To get started create an instance using the registry:
 
