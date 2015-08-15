@@ -1,6 +1,10 @@
 **Getting Started**
-* [[Netflix Integration]]
+* Meter Types
+    * [Counters](Counter-Usage)
+    * [Timers](Timer-Usage)
+    * [Gauges](Gauge-Usage)
 * [[Testing]]
+* [[Netflix Integration]]
 
 **Extensions**
 * [[Buffer Pools]]
