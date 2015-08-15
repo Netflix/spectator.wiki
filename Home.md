@@ -10,4 +10,3 @@ At a minimum you will need to:
    [timers](Timer-Usage), and [gauges](Gauge-Usage).
 3. Pick a registry to bind to when initializing the application. See the sidebar
    for a list of available registries.
-
