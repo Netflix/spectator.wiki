@@ -400,6 +400,35 @@ public class Foo {
 
 ### DurationTimer
 
+See the general overview of [registration differences](#registration) and
+summary of [timer usage](Timer-Usage#longtasktimer).
+
+Servo:
+
+```java
+public class Foo {
+  private final DurationTimer t = new DurationTimer(
+    MonitorConfig.builder("name").build());
+
+  public Foo(String id) {
+    Monitors.registerObject(id, this);
+  }
+}
+```
+
+Spectator:
+
+```java
+public class Foo {
+  private final LongTaskTimer t;
+
+  @Inject
+  public Foo(Registry registry, String id) {
+    t = registry.longTaskTimer("name", "id", id);
+  }
+}
+```
+
 ### DynamicCounter
 
 See the general overview of [registration differences](#registration) and
@@ -556,7 +585,33 @@ public class Foo {
 
 ### MonitorConfig
 
+See the documentation on [naming](Naming).
+
+Servo:
+
+```java
+MonitorConfig id = MonitorConfig.builder("name")
+  .withTag("country", "US")
+  .withTag("device",  "xbox")
+  .build();
+```
+
+Spectator:
+
+```java
+Id id = registry.createId("name")
+  .withTag("country", "US")
+  .withTag("device",  "xbox");
+
+// or
+
+Id id = registry.createId("name", "country", "US", "device", "xbox");
+```
+
 ### MonitoredCache
+
+Not supported because spectator does not have a direct dependency on guava.
+If there is enough demand an extension can be created.
 
 ### NumberGauge
 
