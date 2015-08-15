@@ -11,11 +11,3 @@
 
 **Registries**
 * [[TDigest]]
-
-**Work in Progress**
-* [[Home]]
-* [[FAQ]]
-* [[Conventions]]
-* Registries
-    * [[Servo]]
-    * [[Metrics]]
