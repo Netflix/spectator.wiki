@@ -3,6 +3,7 @@
     * [Counters](Counter-Usage)
     * [Timers](Timer-Usage)
     * [Gauges](Gauge-Usage)
+    * [Distribution Summaries](Distribution-Summary-Usage)
 * [[Testing]]
 * [[Netflix Integration]]
 
