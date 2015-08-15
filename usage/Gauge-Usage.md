@@ -29,7 +29,7 @@ public class Queue {
 
   @Inject
   public Queue(Registry registry) {
-    registry.gauge("queue.size", this, (obj) -> obj.size());
+    registry.gauge("queue.size", this, Queue::size);
   }
 
   ...
