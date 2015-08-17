@@ -23,8 +23,8 @@ can be used to track the overall time for refreshing the metadata.
 The charts below show max latency for the refresh using a regular timer and
 a long duration timer.
 
-<img src="https://github.com/Netflix/spectator/images/regular_timer.png"></img>
-<img src="https://github.com/Netflix/spectator/images/duration_timer.png"></img>
+<img src="https://github.com/Netflix/spectator/wiki/images/regular_timer.png"></img>
+<img src="https://github.com/Netflix/spectator/wiki/images/duration_timer.png"></img>
 
 ## Timer
 
