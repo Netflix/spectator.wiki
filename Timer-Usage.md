@@ -13,6 +13,7 @@ As an example, consider a chart showing request latency to a typical web
 server. The expectation is many short requests so the timer will be getting
 updated many times per second.
 
+![Request Latency](https://github.com/Netflix/spectator/wiki/images/request_latency.png)
 <img src="https://github.com/Netflix/spectator/wiki/images/request_latency.png"></img>
 
 Now consider a background process to refresh metadata from a data store. For
