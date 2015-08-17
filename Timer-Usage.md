@@ -10,7 +10,8 @@ event being measured is still running. A regular timer just records the
 duration and has no information until the task is complete.
 
 As an example, consider a chart showing request latency to a typical web
-server. The expectation is many short requests.
+server. The expectation is many short requests so the timer will be getting
+updated many times per second.
 
 <img src="https://github.com/Netflix/spectator/wiki/images/request_latency.png"></img>
 
