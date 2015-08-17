@@ -14,7 +14,6 @@ server. The expectation is many short requests so the timer will be getting
 updated many times per second.
 
 ![Request Latency](https://github.com/Netflix/spectator/wiki/images/request_latency.png)
-<img src="https://github.com/Netflix/spectator/wiki/images/request_latency.png"></img>
 
 Now consider a background process to refresh metadata from a data store. For
 example, Edda caches AWS resources such as instances, volumes, auto-scaling
@@ -26,11 +25,11 @@ The charts below show max latency for the refresh using a regular timer and
 a long task timer. Regular timer, note that the y-axis is using a logarithmic
 scale:
 
-<img src="https://github.com/Netflix/spectator/wiki/images/regular_timer.png"></img>
+![Regular Timer](https://github.com/Netflix/spectator/wiki/images/regular_timer.png)
 
 Long task timer:
 
-<img src="https://github.com/Netflix/spectator/wiki/images/duration_timer.png"></img>
+![Long Task Timer](https://github.com/Netflix/spectator/wiki/images/duration_timer.png)
 
 ## Timer
 
