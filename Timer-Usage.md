@@ -12,7 +12,7 @@ duration and has no information until the task is complete.
 As an example, consider a chart showing request latency to a typical web
 server. The expectation is many short requests.
 
-chart
+<img src="https://github.com/Netflix/spectator/wiki/images/request_latency.png"></img>
 
 Now consider a background process to refresh metadata from a data store. For
 example, Edda caches AWS resources such as instances, volumes, auto-scaling
@@ -21,9 +21,13 @@ services are having problems it can take much longer. A long duration timer
 can be used to track the overall time for refreshing the metadata.
 
 The charts below show max latency for the refresh using a regular timer and
-a long duration timer.
+a long task timer. Regular timer, note that the y-axis is using a logarithmic
+scale:
 
 <img src="https://github.com/Netflix/spectator/wiki/images/regular_timer.png"></img>
+
+Long task timer:
+
 <img src="https://github.com/Netflix/spectator/wiki/images/duration_timer.png"></img>
 
 ## Timer
