@@ -20,10 +20,11 @@ groups etc. Normally all data can be refreshed in a few minutes. If the AWS
 services are having problems it can take much longer. A long duration timer
 can be used to track the overall time for refreshing the metadata.
 
-The chart below shows max latency for the refresh using a regular timer and
+The charts below show max latency for the refresh using a regular timer and
 a long duration timer.
 
-chart
+<img src="https://github.com/Netflix/spectator/images/regular_timer.png"></img>
+<img src="https://github.com/Netflix/spectator/images/duration_timer.png"></img>
 
 ## Timer
 
