@@ -109,8 +109,8 @@ It must be stopped using the provided id. Note that unlike a regular timer
 that does not do anything until the final duration is recorded, a long duration
 timer will report as two gauges:
 
-* duration: total duration spent within all currently running tasks.
-* activeTasks: number of currently running tasks.
+* `duration`: total duration spent within all currently running tasks.
+* `activeTasks`: number of currently running tasks.
 
 This means that you can see what is happening while the task is running, but
 you need to keep in mind:
