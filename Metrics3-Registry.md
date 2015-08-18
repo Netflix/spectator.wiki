@@ -8,4 +8,4 @@ com.netflix.spectator:spectator-reg-metrics3:0.30.0
 ```
 
 Then when initializing the application, use the `MetricsRegistry`. For more
-information see the [metrics3 example](https://github.com/brharrington/spectator-examples).
+information see the [metrics3 example](https://github.com/brharrington/spectator-examples/tree/master/metrics3).
