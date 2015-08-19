@@ -2,6 +2,12 @@ The TDigest registry is used for collecting dimensional percentile data and repo
 
 ## Getting Started
 
+To use it simply add a dependency:
+
+```
+com.netflix.spectator:spectator-reg-tdigest:0.30.0-SNAPSHOT
+```
+
 Add the `TDigestModule` to the set of modules used with guice:
 
 ```java
@@ -15,10 +21,10 @@ Then just inject the `TDigestRegistry`:
 
 ```java
 public class Foo {
-  private final ExtendedRegistry registry;
+  private final Registry registry;
 
   public Foo(TDigestRegistry digestRegistry) {
-    registry = new ExtendedRegistry(digestRegistry);
+    registry = digestRegistry;
   }
 
   public void doSomething() {
