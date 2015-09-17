@@ -41,6 +41,39 @@ Timers and distribution summaries accessed via the `TDigestRegistry` will be rec
 
 * Use digests sparingly. The digest structure will take more memory locally and have additional overhead compared to typical implementations. 
 
+## Testing
+
+For unit tests use the `TDigestTestModule` to get an injectable `TDigestRegistry`. Then follow the [normal testing instructions](Testing). Example:
+
+```java
+@RunWith(JUnit4.class)
+public class FooTest {
+
+  @Test
+  public void doSomething() throws Exception {
+    Injector injector = Guice.createInjector(TDigestTestModule.create());
+    injector.getInstance(Foo.class).doSomething();
+
+    final TDigestRegistry r = injector.getInstance(TDigestRegistry.class);
+    Assert.assertEquals(1, r.timer("foo").count());
+    Assert.assertEquals(42, r.timer("foo").totalTime());
+  }
+
+  private static class Foo {
+    private final Timer t;
+
+    @Inject
+    Foo(TDigestRegistry registry) {
+      t = registry.timer("foo");
+    }
+
+    void doSomething() {
+      t.record(42, TimeUnit.NANOSECONDS);
+    }
+  }
+}
+```
+
 ## Known Issues
 
 * Only reports to kinesis for now. This will be changed after the configuration format is figured out.
