@@ -9,7 +9,7 @@ When running at Netflix with the standard platform, use the `spectator-nflx-plug
 For libraries, the only dependency that should be needed is:
 
 ```
-com.netflix.spectator:spectator-api:0.30.0
+com.netflix.spectator:spectator-api:0.33.0
 ```
 
 The bindings to integrate internally should be included with the application.
@@ -19,7 +19,7 @@ The bindings to integrate internally should be included with the application.
 Application should include a dependency on the Netflix plugin:
 
 ```
-com.netflix.spectator:spectator-nflx-plugin:0.30.0
+com.netflix.spectator:spectator-nflx-plugin:0.33.0
 ```
 
 When configuring with governator specify the [SpectatorModule](http://netflix.github.io/spectator/javadoc/HEAD/spectator-nflx-plugin/com/netflix/spectator/nflx/SpectatorModule.html):
@@ -61,7 +61,7 @@ public StartServer extends BaseServerLifecycleListener {
 If you are only interested in getting the GC logging, there is a library with an auto-bind singleton that can be used:
 
 ```
-com.netflix.spectator:spectator-nflx:0.30.0
+com.netflix.spectator:spectator-nflx:0.33.0
 ```
 
 Assuming you are using karyon/base-server or governator with `com.netflix` in the list of base packages then the plugin should get automatically loaded.
