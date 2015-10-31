@@ -5,7 +5,7 @@ The TDigest registry is used for collecting dimensional percentile data and repo
 To use it simply add a dependency:
 
 ```
-com.netflix.spectator:spectator-reg-tdigest:0.30.0-SNAPSHOT
+com.netflix.spectator:spectator-reg-tdigest:0.33.0
 ```
 
 Add the `TDigestModule` to the set of modules used with guice:
