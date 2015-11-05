@@ -58,7 +58,7 @@ Servo.
 
 ### DI Friendly
 
-When servo was original written dependency injection was not heavily used
+When servo was originally written dependency injection was not heavily used
 at Netflix. Further servo needed to stay compatible with a number of use-cases
 that were heavily static.
 
