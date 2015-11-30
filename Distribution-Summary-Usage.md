@@ -17,7 +17,7 @@ public class Server {
 
   @Inject
   public Server(Registry registry) {
-    requestSize = registry.counter("server.requestSize");
+    requestSize = registry.distributionSummary("server.requestSize");
   }
 ```
 
