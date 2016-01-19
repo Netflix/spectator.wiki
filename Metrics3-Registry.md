@@ -4,7 +4,7 @@ underlying implementation. To use the metrics registry, add a dependency on the
 `spectator-reg-metrics3` library. For gradle:
 
 ```
-com.netflix.spectator:spectator-reg-metrics3:0.33.0
+com.netflix.spectator:spectator-reg-metrics3:0.35.0
 ```
 
 Then when initializing the application, use the `MetricsRegistry`. For more
