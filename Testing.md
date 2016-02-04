@@ -47,11 +47,13 @@ If using guice, then the `TestModule` can be used:
 ```java
 public class FooTest {
 
+  private Registry registry;
   private Foo foo;
 
   @Before
   public void init() {
     Injector injector = Guice.createInjector(new TestModule());
+    registry = injector.getInstance(Registry.class);
     foo = injector.getInstance(Foo.class);
   }
 
